@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>GFC Admin</title>
+<style>
+:root{--navy:#12304c;--or:#f26a1d;--ln:#dde2ea;--mu:#5b6575;--bg:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Arial,Helvetica,sans-serif;background:var(--bg);color:#1f2937}
+header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 18px;position:sticky;top:0;z-index:5}
+header b{font-size:17px;flex:1}header span{font-size:13px;color:#cfdcec}
+button,.btn{font:600 14px Arial,sans-serif;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;background:var(--or);color:#fff}
+button.sec{background:#e8edf4;color:var(--navy)}button.dng{background:#c62828}button.sm{padding:6px 12px;font-size:13px}
+main{max-width:920px;margin:20px auto;padding:0 14px 60px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:18px;margin-bottom:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.tabs button{background:#fff;color:var(--navy);border:1px solid var(--ln)}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 4px;color:var(--navy)}label small{font-weight:400;color:var(--mu)}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #c7cfdb;border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or);border-color:var(--or)}
+textarea{min-height:120px;resize:vertical}textarea.big{min-height:260px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.row{grid-template-columns:1fr}}
+.item{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}.item:last-child{border:0}
+.item .t{flex:1;min-width:0}.item .t b{display:block;overflow:hidden;text-overflow:ellipsis}.item .t small{color:var(--mu)}
+.tag{font-size:12px;padding:2px 9px;border-radius:99px;background:#e6f4ea;color:#1b6b34;white-space:nowrap}.tag.off{background:#eee;color:#555}
+.msg{padding:10px 14px;border-radius:8px;margin:12px 0;font-size:14px}.msg.err{background:#fdecea;color:#8a1c1c}.msg.ok{background:#e6f4ea;color:#1b6b34}
+.login{max-width:380px;margin:12vh auto}.hint{color:var(--mu);font-size:13px;margin:6px 0 0}.bar{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+a.btn{text-decoration:none;display:inline-block}button:focus-visible,a.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}.login h2{font-size:24px}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="app"></div>
+<script src="config.js"></script>
+<script src="../../js/data.js"></script>
+<script src="admin.js"></script>
+</body></html>

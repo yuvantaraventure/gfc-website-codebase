@@ -1,6 +1,6 @@
 
 (()=>{
-const ic=p=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+const ic=p=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p||"M5 12h14M12 5v14"}"/></svg>`;
 const SI=["M12 3v18M5 21h14M4 7h16M4 7l-3 7h6zM20 7l-3 7h6z","M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5","M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2zM9 8h6M9 12h6","M6 3h12v18l-3-2-3 2-3-2-3 2zM9 15l6-7M9 9h.01M15 14h.01","M4 21V7l8-4 8 4v14M9 21v-5h6v5M8 10h.01M12 10h.01M16 10h.01","M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5","M3 21h18M6 17v-6M11 17V5M16 17v-9","M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4","M3 4h18v13H3zM8 21h8M12 17v4M7 13l3-3 3 2 4-5","M9 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6","M2 8l10-4 10 4-10 4zM6 10v6c3 3 9 3 12 0v-6M22 8v6"];
 const W=[...document.querySelectorAll("#about .why div")].map(d=>[d.querySelector("b").textContent,d.querySelector("p").textContent]);
 const WI=["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18","M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5",SI[7],SI[0],SI[6]];

@@ -1,5 +1,4 @@
-/* Careers page (job openings) + site notices, both published from /admin/.
-   Needs the Node server (server.js). On plain static hosting the page simply shows the fallback message. */
+/* Careers page (job openings) + site notices, read from content/jobs.json and content/notices.json */
 (function(){
 const MAIL="careers@globalfinanceconsultancy.com";
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -18,12 +17,12 @@ function paintJobs(list){const box=document.getElementById("jl");
   if(j.applyUrl){a.target="_blank";a.rel="noopener noreferrer"}
   c.append(a);return c}))}
 
-fetch("/api/jobs",{credentials:"same-origin"}).then(r=>r.ok?r.json():[]).then(l=>paintJobs(Array.isArray(l)?l:[])).catch(()=>empty(document.getElementById("jl")));
+GD("jobs",x=>x.status==="open"&&x.title).then(paintJobs);
 
-fetch("/api/notices",{credentials:"same-origin"}).then(r=>r.ok?r.json():[]).then(l=>{
- if(!Array.isArray(l)||!l.length)return;const n=l[0],bar=mk("div","gnotice",n.text);
+GD("notices",x=>x.status==="live"&&x.text).then(l=>{
+ if(!l.length)return;const n=l[0],bar=mk("div","gnotice",n.text);
  if(/^https?:\/\//i.test(n.link||"")){const a=mk("a",null,"Learn more");a.href=n.link;a.target="_blank";a.rel="noopener noreferrer";bar.append(a)}
- document.body.insertBefore(bar,document.getElementById("gh"))}).catch(()=>{});
+ document.body.insertBefore(bar,document.getElementById("gh"))});
 
 route();
 })();

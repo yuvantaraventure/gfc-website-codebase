@@ -21,7 +21,7 @@ list();bind(document.getElementById("bw"));
 document.getElementById("bhl").innerHTML=BP.slice(0,3).map((p,i)=>`<a href="${lnk(p)}">${thumb(p,i)}<span>${p.t}</span></a>`).join("");}paint();
 const setSEO=(t,d,a)=>{document.title=t;document.querySelector('meta[name=description]').content=d;ld.textContent=a?JSON.stringify(a):""};
 function post(){const k=location.hash.slice(1),p=BP.find(x=>"blog-"+x.s==k);
- if(!p){setSEO(k=="blog"?"Blog | "+D0:D0,M0);return}
+ if(!p){if(window.gfcNF)return;setSEO(k=="blog"?"Blog | "+D0:D0,M0);return}
  const body=p.b.map(x=>x.startsWith("q:")?(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`)(x.slice(2).split("|")):x.startsWith("h:")?`<h2>${x.slice(2)}</h2>`:x.startsWith("l:")?`<ul>${x.slice(2).split("|").map(y=>`<li>${y}</li>`).join("")}</ul>`:`<p>${x}</p>`).join("");
  const rel=BP.filter(x=>x!=p&&(x.c==p.c||x.v==p.v)).concat(BP.filter(x=>x!=p)).filter((x,i,a)=>a.indexOf(x)==i).slice(0,3);
  document.getElementById("bpa").innerHTML=`<div class="mt">${p.d}<em>${p.c}</em></div>${body}<div class="bn"><b>Need help with this?</b><p>Our team supports clients in India, the USA, UK, UAE, Australia, Canada and New Zealand.</p><a href="#service-${p.v}">Explore the service</a> <a href="#contact" style="background:#f26a1d;color:#fff">Talk to an Expert</a></div><div class="kw">${p.k.split(", ").map(x=>`<span>${x}</span>`).join("")}</div><h2>Related articles</h2><div class="rel">${rel.map(x=>`<a href="${lnk(x)}">${thumb(x,BP.indexOf(x))}<span>${x.t}</span></a>`).join("")}</div>`;
@@ -29,10 +29,10 @@ function post(){const k=location.hash.slice(1),p=BP.find(x=>"blog-"+x.s==k);
  const desc=(p.dd||p.b.find(y=>!/^[hlq]:/.test(y))||p.b[0]).slice(0,155);setSEO((p.tt||p.t)+" | Global Finance Consultancy",desc,{"@context":"https://schema.org","@type":"Article",headline:p.tt||p.t,datePublished:new Date(p.d).toISOString().slice(0,10),author:{"@type":"Organization",name:"Global Finance Consultancy"},publisher:{"@type":"Organization",name:"Global Finance Consultancy"},keywords:p.k,description:desc});const fq=p.b.filter(x=>x.startsWith("q:")).map(x=>x.slice(2).split("|"));if(fq.length)ld.textContent=JSON.stringify([JSON.parse(ld.textContent),{"@context":"https://schema.org","@type":"FAQPage",mainEntity:fq.map(a=>({"@type":"Question",name:a[0],acceptedAnswer:{"@type":"Answer",text:a[1]}}))}])}
 addEventListener("hashchange",post);
 route();post();
-/* posts published from the admin panel (needs the Node server; silently skipped on plain static hosting) */
+/* posts published from the admin panel (content/blogs.json) */
 const esc=x=>String(x).replace(/[<>"']/g,c=>({"<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const strip=x=>String(x).replace(/["'<>]/g,"");
-fetch("/api/blogs",{credentials:"same-origin"}).then(r=>r.ok?r.json():[]).then(a=>{if(!Array.isArray(a)||!a.length)return;
+GD("blogs",x=>x.status==="published"&&x.title&&x.body).then(a=>{window.gfcReady=1;if(!a.length){route();post();return}a.forEach(x=>{x.slug=x.slug||x.id;x.blocks=GB(x.body)});
  const mine=a.map(x=>({s:x.slug,t:esc(x.title),tt:x.title,c:strip(x.category),cc:x.category,d:x.date,v:+x.service||0,th:esc(x.title.length>60?x.title.slice(0,57)+"…":x.title),k:esc(x.keywords),b:x.blocks.map(esc),dd:(x.blocks.find(y=>!/^[hlq]:/.test(y))||"")}));
  const seen=new Set(mine.map(p=>p.s));BP=mine.concat(BP0.filter(p=>!seen.has(p.s)));CATS=["All"].concat([...new Set(BP.map(p=>p.c))]);cat="All";q="";reg();paint();route();post()}).catch(()=>{});
 })();
