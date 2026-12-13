@@ -1,1 +1,15 @@
-[]
+[
+ {
+  "id": "c8513ebf85bb",
+  "title": "GFC finance",
+  "location": "Patna",
+  "type": "Full-time",
+  "department": "CA",
+  "description": "this is a feature test",
+  "applyEmail": "rocky2030patel@gmail.com",
+  "applyUrl": "",
+  "status": "open",
+  "createdAt": "2026-12-13T14:47:23.447Z",
+  "updatedAt": "2026-12-13T14:47:23.447Z"
+ }
+]
