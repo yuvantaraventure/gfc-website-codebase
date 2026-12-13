@@ -6,7 +6,7 @@ const close=()=>{gh.classList.remove("open");gh.querySelectorAll(".dd.o").forEac
 gh.querySelectorAll(".dd>button").forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.parentElement,was=d.classList.contains("o");gh.querySelectorAll(".dd.o").forEach(x=>x.classList.remove("o"));if(!was){d.classList.add("o");const dp=d.querySelector(".dp");dp.style.top=innerWidth<=980?gh.getBoundingClientRect().bottom+"px":""}});
 document.addEventListener("click",e=>{if(e.target.closest("#gh a"))close();else if(!e.target.closest("#gh"))close()});
 document.addEventListener("keydown",e=>{if(e.key=="Escape")close()});
-addEventListener("scroll",()=>gh.classList.toggle("sc",scrollY>40),{passive:true});
+addEventListener("scroll",()=>gh.classList.toggle("scrolled",scrollY>40),{passive:true});
 const mark=()=>{const h=location.hash||"#home";gh.querySelectorAll(".gn>a").forEach(a=>a.classList.toggle("on",a.hash==h||(a.hash=="#blog"&&/^#blog-/.test(h))));document.body.classList.toggle("sp",/^#service-/.test(h))};
 addEventListener("hashchange",mark);mark();
 })();

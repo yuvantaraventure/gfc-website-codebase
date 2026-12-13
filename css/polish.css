@@ -1,0 +1,59 @@
+/* GFC - navigation + WhatsApp layer (everything else keeps the original look) */
+:focus-visible{outline:3px solid #ffb482;outline-offset:2px;border-radius:6px}
+
+/* classic white nav bar (desktop and phone) */
+body .gh{background:#fff!important;color:#10294d;border-bottom:1px solid #e3e9f2;box-shadow:0 2px 14px #0f2a470f;position:sticky;top:0}
+body .gh.scrolled{box-shadow:0 8px 26px #0f2a4724}
+.gh:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#f26a1d,#ffb482 60%,#f26a1d);pointer-events:none}
+.gm .gw{height:72px;gap:10px}
+.glogo img{background:none;box-shadow:none;padding:0;height:52px}
+body .gn>a,body .dd>button{color:#10294d;font-weight:700;font-size:15.5px}
+body .gn>a:hover,body .dd>button:hover,body .dd.o>button{background:#fff0e6;color:#d9541a}
+body .gn>a.on{background:none;color:#d9541a;box-shadow:inset 0 -3px #f26a1d}
+.gnf{display:none}
+
+/* whatsapp */
+.wi{width:20px;height:20px;fill:currentColor;flex:none}
+.gwa{display:inline-flex;align-items:center;gap:8px;font:700 14px Arial,Helvetica,sans-serif;color:#128c4a!important;background:#fff;border:1.5px solid #25d366;padding:10px 16px;border-radius:999px;white-space:nowrap;margin-left:6px;text-decoration:none}
+.gwa .wi{color:#25d366}.gwa:hover{background:#eafbf1}
+.wfab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:55;display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#2fe477,#128c4a);color:#fff!important;text-decoration:none;font:700 15px Arial,Helvetica,sans-serif;padding:14px 20px 14px 16px;border-radius:999px;box-shadow:0 12px 30px #0a5c2e66,0 0 0 4px #25d36626}
+.wfab .wi{width:26px;height:26px}
+.cwa{display:flex;align-items:center;gap:14px;margin:22px 0 4px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#25d36624,#25d3660a);border:1px solid #25d36655;color:inherit!important;text-decoration:none}
+.cwi{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#2fe477,#128c4a);color:#fff;flex:none}.cwi .wi{width:26px;height:26px}
+.cwa b{display:block;font-size:17px}.cwa span:not(.cwi){display:block;font-size:14px;opacity:.82;line-height:1.45}
+.fwa{display:inline-flex!important;align-items:center;gap:10px;padding:11px 18px!important;border-radius:999px;background:#25d36622;border:1px solid #25d36677;color:#fff!important;font-weight:700}
+.fwa .wi{color:#25d366}
+
+/* menu button (phone) */
+.nbtn{display:none;place-items:center;margin-left:8px;border:0;background:linear-gradient(135deg,#ff8a3d,#f26a1d);width:50px;height:50px;border-radius:13px;cursor:pointer;box-shadow:0 8px 18px #f26a1d55;flex:none}
+.nbtn i{position:relative;display:block;width:26px;height:3.5px;background:#fff;border-radius:3px;box-shadow:0 -9px 0 #fff,0 9px 0 #fff}
+.nbtn i:before,.nbtn i:after{content:none}
+.gh.open .nbtn i{background:transparent;box-shadow:none}
+.gh.open .nbtn i:before,.gh.open .nbtn i:after{content:"";position:absolute;left:0;top:0;width:26px;height:3.5px;background:#fff;border-radius:3px}
+.gh.open .nbtn i:before{transform:rotate(45deg)}.gh.open .nbtn i:after{transform:rotate(-45deg)}
+
+@media(max-width:980px){
+body .gm .gw{flex-wrap:nowrap;height:66px;padding:0 14px;row-gap:0}
+.glogo img{height:44px}
+.nbtn{display:grid}
+body .gm .gw>.gwa{margin-left:auto;padding:0;width:50px;height:50px;justify-content:center;border-radius:13px}.gwh span{display:none}.gwh .wi{width:26px;height:26px}
+body .gm .gw>.gcta{display:none}
+body .gn{display:none;position:absolute;top:100%;left:0;right:0;order:0;flex-basis:auto;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:6px 18px 24px;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;white-space:normal;background:#fff;border-bottom:3px solid #f26a1d;box-shadow:0 24px 40px #0f2a4733}
+body .gh.open .gn{display:flex}
+body .gn>a,body .dd>button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:16px 6px;font-size:17px;border-radius:0;border-bottom:1px solid #e3e9f2;background:none}
+body .dd{width:100%;flex:none}
+.dd>button:after{font-size:14px;transition:transform .2s}.dd.o>button:after{transform:rotate(180deg)}
+body .dp,body .dd.sm>.dp,body .dd.mg>.dp{position:static!important;left:auto!important;right:auto!important;top:auto!important;min-width:0!important;max-height:none!important;overflow:visible;padding:4px 0 10px!important;margin:0;background:transparent;color:#10294d;border:0;box-shadow:none;border-radius:0}
+.dp a{padding:11px 12px;border-left:3px solid #f26a1d;border-radius:0 10px 10px 0;margin:5px 0;background:#f6f8fb}
+.dp a b{color:#10294d}.dp a span{color:#5b6575}
+.mgi{grid-template-columns:1fr!important;gap:10px;padding:0}.mgi h4{margin-top:10px}.mgf{display:none}
+.gnf{display:grid;gap:12px;margin-top:20px}
+.gnf .gcta{display:block;text-align:center;margin:0;padding:15px;font-size:16px;border-radius:12px}
+.gnf .gwa{justify-content:center;margin:0;padding:14px;font-size:16px;border-radius:12px;width:auto;height:auto}.gnf .gwa span{display:inline}
+html{scroll-padding-top:84px}
+}
+@media(max-width:700px){
+.wfab{padding:14px;right:14px;bottom:14px}.wfab span{display:none}.wfab .wi{width:28px;height:28px}
+.gf{padding-bottom:78px!important}
+.map svg{min-width:820px}
+}
