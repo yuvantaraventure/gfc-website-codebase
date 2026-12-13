@@ -1,0 +1,1 @@
+document.querySelectorAll("#why [data-i],#process [data-i]").forEach(e=>e.src=I[e.dataset.i]);document.querySelectorAll("#why [data-bg],#process [data-bg]").forEach(e=>e.style.setProperty("--bgi","url("+I[e.dataset.bg]+")"));

@@ -1,0 +1,1 @@
+PG.home.splice(PG.home.indexOf("#reviews"),0,"#hire");PG.services.push("#hire");ALL.push("#hire");route();
