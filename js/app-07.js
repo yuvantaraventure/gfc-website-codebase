@@ -1,12 +1,14 @@
 
 (function(){const gh=document.getElementById("gh");
 document.getElementById("gmega").innerHTML=C.slice(1).map(c=>`<div><h4>${c}</h4>${S.map((s,i)=>s[0]==c?`<a href="#service-${i}"><b>${s[1]}</b><span>${s[2]}</span></a>`:"").join("")}</div>`).join("")+'<div class="mgf"><b>Not sure which service you need?</b><p>Tell us your goal and our experts will point you to the right team.</p><a class="gcta" href="#contact">Talk to an Expert</a></div>';
-const close=()=>{gh.classList.remove("open");gh.querySelectorAll(".dd.o").forEach(d=>d.classList.remove("o"))};
-
-gh.querySelectorAll(".dd>button").forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.parentElement,was=d.classList.contains("o");gh.querySelectorAll(".dd.o").forEach(x=>x.classList.remove("o"));if(!was){d.classList.add("o");const dp=d.querySelector(".dp");dp.style.top=innerWidth<=980?gh.getBoundingClientRect().bottom+"px":""}});
+const close=()=>{gh.classList.remove("open");gh.querySelectorAll(".dd.o").forEach(d=>d.classList.remove("o"));gh.querySelectorAll(".dp.fl").forEach(dp=>{dp.classList.remove("fl");if(dp._h)dp._h.appendChild(dp)})};
+/* On phones the nav row scrolls sideways, which clips/misplaces dropdowns that live inside it.
+   So on open the panel is lifted out into the header itself (positioned under the bar) and put back on close. */
+gh.querySelectorAll(".dd>button").forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.parentElement,was=d.classList.contains("o");close();if(was)return;d.classList.add("o");const dp=d.querySelector(".dp");if(dp&&innerWidth<=980){dp._h=d;gh.appendChild(dp);dp.classList.add("fl")}});
 document.addEventListener("click",e=>{if(e.target.closest("#gh a"))close();else if(!e.target.closest("#gh"))close()});
 document.addEventListener("keydown",e=>{if(e.key=="Escape")close()});
-addEventListener("scroll",()=>gh.classList.toggle("scrolled",scrollY>40),{passive:true});
+addEventListener("scroll",()=>gh.classList.toggle("sc",scrollY>40),{passive:true});
+let lw=innerWidth;addEventListener("resize",()=>{if(innerWidth!=lw){lw=innerWidth;close()}});
 const mark=()=>{const h=location.hash||"#home";gh.querySelectorAll(".gn>a").forEach(a=>a.classList.toggle("on",a.hash==h||(a.hash=="#blog"&&/^#blog-/.test(h))));document.body.classList.toggle("sp",/^#service-/.test(h))};
 addEventListener("hashchange",mark);mark();
 })();
