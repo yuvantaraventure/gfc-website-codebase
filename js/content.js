@@ -10,9 +10,6 @@ q('#services').insertAdjacentHTML('afterbegin','<img class="xlogo" src="assets/0
 q('.hero h1').insertAdjacentHTML('beforebegin','<p class="xbrand">GLOBAL FINANCE CONSULTANCY</p>');
 /* Connect only */
 q('#hire h2').textContent='Connect with us';q('#hire [data-go="Hire"]').remove();
-/* China and Thailand */
-q('#global .chips span:last-child').insertAdjacentHTML('beforebegin','<span>China</span><span>Thailand</span>');
-const svg=q('#global .map svg');[['China',763,154],['Thailand',755,213]].forEach(([n,x,y])=>svg.insertAdjacentHTML('beforeend',`<g data-c="${n}"><circle class="p" cx="${x}" cy="${y}" r="6"/><circle cx="${x}" cy="${y}" r="5"/><text x="${x+11}" y="${y+5}">${n}</text></g>`));
 /* footer contact */
 q('footer.gf .gfg>div').insertAdjacentHTML('beforeend','<address class="xad">302, 3rd Floor, H. No. H-27, Shree Shyam Complex, Near Sai Mandir, Laxmi Nagar, Metro Pillar No. 34, Delhi 110092<br><a href="mailto:info@globalfinanceconsultancy.com">info@globalfinanceconsultancy.com</a></address><p class="xso">'+[['Facebook','https://www.facebook.com/profile.php?id=61597387964009'],['Instagram','https://www.instagram.com/global.finance.consultancy/'],['LinkedIn','https://www.linkedin.com/company/global-finance-consultancy-pvt-ltd/'],['YouTube','https://www.youtube.com/@GlobalFinanceConsultancy']].map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')+'</p>');
 /* Long service content, shown in the same design as Finance & Accounting Outsourcing */
