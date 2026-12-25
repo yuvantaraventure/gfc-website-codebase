@@ -19,6 +19,9 @@ function gfcEffective(list){
  const N=S.length,rows=S.map(r=>r.slice()),applied=[],cl=v=>String(v==null?"":v).replace(/[<>]/g,"").trim();
  (Array.isArray(list)?list:[]).filter(x=>x&&x.name&&x.status!=="hidden").sort((a,b)=>(a.createdAt||"").localeCompare(b.createdAt||"")).forEach(x=>{
   const pts=(Array.isArray(x.points)?x.points:[]).map(cl).filter(Boolean).slice(0,10);
+  const same=rows.findIndex(r=>r&&r[1].toLowerCase()===cl(x.name).toLowerCase());
+  if(x.base===8)return;
+  if(!Number.isInteger(x.base)&&same>=0){rows[same]=[...rows[same]];rows[same][4]=[...new Set([...rows[same][4],...pts])];return}
   const row=[C.indexOf(x.category)>0?x.category:C[1],cl(x.name),cl(x.summary)||"Contact us to learn more.",I[x.image]?x.image:"cfo",pts.length?pts:["Contact us for details"]];
   if(Number.isInteger(x.base)&&x.base>=0&&x.base<N){rows[x.base]=row;applied.push([x.base,x])}else{rows.push(row);applied.push([rows.length-1,x])}});
  return{rows,applied}}
@@ -27,3 +30,6 @@ S.push(["Trade & Compliance","BIS Certification","From product assessment to BIS
 ["Trade & Compliance","NGO Registration & Compliance","NGO formation, registrations and ongoing compliance.","train",["Trust, society and Section 8 registration","12AB and 80G","NGO accounting","FCRA compliance","CSR-1 registration"]],
 ["Finance & Tax","Financial Planning & Analysis (FP&A)","Budgeting, forecasting and performance insights.","cfo",["Budgeting","Forecasting","Variance analysis","Financial modelling","KPI dashboards"]],
 ["Finance & Tax","Audit Support","Audit preparation for CPA firms and other entities.","assur",["Working papers","Reconciliations","Supporting schedules","Audit query support","Inventory audit support"]]);
+
+/* Digital Marketing & Websites removed; the gap keeps the other service links unchanged. */
+delete S[8];

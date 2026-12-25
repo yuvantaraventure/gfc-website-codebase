@@ -182,7 +182,7 @@ async function listView(body) {
   try {
     const items = await api("/api/admin/" + col);
     if (col === "services") body.append(el("div", { class: "card" }, el("h3", { style: "margin-top:0" }, "Original services"), el("p", { class: "hint", style: "margin:0 0 6px" }, "Edit the text, image or list of any original service. Deleting your edit restores the original."),
-      ...S.map((s, i) => { const o = items.find(x => x.base === i); return el("div", { class: "item" }, el("div", { class: "t" }, el("b", {}, s[1]), el("small", {}, o ? "Edited" : "Original")), el("button", { class: "sec sm", onclick: () => formView(body, "services", o || null, o ? null : { base: i, name: s[1], category: s[0], summary: s[2], image: s[3], points: s[4], status: "published" }) }, "Edit")); })));
+      ...S.map((s, i) => { const o = items.find(x => x.base === i); return el("div", { class: "item" }, el("div", { class: "t" }, el("b", {}, s[1]), el("small", {}, o ? "Edited" : "Original")), el("button", { class: "sec sm", onclick: () => formView(body, "services", o || null, o ? null : { base: i, name: s[1], category: s[0], summary: s[2], image: s[3], points: s[4], status: "published" }) }, "Edit")); }).filter(Boolean)));
     body.append(list);
     const row = x => {
       const [t, sub, on, st] = cfg.list(x);
@@ -201,7 +201,7 @@ function formView(body, col, item, pre) {
   const card = el("div", { class: "card" }, el("h3", { style: "margin-top:0" }, (item ? "Edit " : "New ") + cfg.single));
   cfg.fields.forEach(([key, label, kind, extra]) => {
     let inp;
-    if (kind === "select") { inp = el("select", { id: "f_" + key }, extra.map((o, i) => Array.isArray(o) ? el("option", { value: o[0] }, o[1]) : el("option", { value: extra === SERVICES ? String(i) : o }, o))); }
+    if (kind === "select") { inp = el("select", { id: "f_" + key }, extra.map((o, i) => Array.isArray(o) ? el("option", { value: o[0] }, o[1]) : el("option", { value: extra === SERVICES ? String(i) : o }, o)).filter(Boolean)); }
     else if (col === "jobs" && key === "description") inp = GFCRich.editor();
     else if (kind.startsWith("textarea")) inp = el("textarea", { id: "f_" + key, class: kind.includes("big") ? "big" : "" });
     else inp = el("input", { id: "f_" + key, type: "text" });
