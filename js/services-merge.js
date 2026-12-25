@@ -1,5 +1,5 @@
 /* Loads admin-managed services (content/services.json) before the page builds itself. */
-(function(){let L=[];try{const x=new XMLHttpRequest();x.open("GET","content/services.json?t="+(Date.now()/6e4|0),false);x.send();if(x.status==200)L=JSON.parse(x.responseText)}catch(e){}
+(function(){let L=[];try{const u=gfcDoc("services");if(u){const d=new XMLHttpRequest();d.open("GET",u,false);d.send();if(d.status==200){L=JSON.parse(JSON.parse(d.responseText).fields.json.stringValue);throw 0}}const x=new XMLHttpRequest();x.open("GET","content/services.json?t="+(Date.now()/6e4|0),false);x.send();if(x.status==200)L=JSON.parse(x.responseText)}catch(e){}
 const E=gfcEffective(L);if(!E.applied.length)return;
 S.splice(0,S.length,...E.rows);
 const b=document.querySelector('.stats [data-n="11"]');if(b)b.dataset.n=S.length;

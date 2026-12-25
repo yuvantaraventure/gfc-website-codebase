@@ -16,7 +16,7 @@ const FORMS = {
   jobs: { label: "Hiring", single: "job opening", list: x => [x.title, [x.type, x.location, x.department].filter(Boolean).join(" · "), x.status === "open", x.status], fields: [
     ["title","Job title","text"],["type","Type","select",["Full-time","Part-time","Internship","Contract"]],
     ["location","Location","text","e.g. Patna / Remote"],["department","Department","text"],
-    ["description","Description","textarea big","Responsibilities, requirements, how to apply. Blank line = new paragraph."],
+    ["description","Description","textarea big","Type or paste here. Select text, then use the buttons for bold, headings, bullets and links."],
     ["applyEmail","Apply email","text","Applicants click Apply and email this address"],["applyUrl","Or apply link","text","Optional https:// link instead of email"],
     ["status","Status","select",[["open","Open"],["closed","Closed (hidden)"]]]]},
   notices: { label: "Notices", single: "notice", list: x => [x.text, x.link || "", x.status === "live", x.status], fields: [
@@ -71,7 +71,7 @@ const SCHEMA = {
     return { value: { name, summary, points, category: C.slice(1).includes(i.category) ? i.category : C[1], image: I[i.image] ? i.image : "cfo", body: clean(i.body, 20000), base: Number.isInteger(b) && b >= 0 && b < S.length ? b : null, status: i.status === "hidden" ? "hidden" : "published" } };
   },
   jobs(i) {
-    const title = clean(i.title, 120), description = clean(i.description, 8000);
+    const title = clean(i.title, 120), description = clean(i.description, 30000);
     if (!title || !description) return { error: "Job title and description are required." };
     const applyEmail = emailOk(i.applyEmail), applyUrl = urlOk(i.applyUrl);
     if (!applyEmail && !applyUrl) return { error: "Add an apply email or an apply link." };
@@ -109,17 +109,19 @@ const toB64 = u => btoa(String.fromCharCode(...new Uint8Array(u))), fromB64 = s 
 async function vkey(pw, salt) { const k = await crypto.subtle.importKey("raw", TE.encode(pw), "PBKDF2", false, ["deriveKey"]); return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 310000, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]); }
 async function seal(pw, obj) { const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await vkey(pw, salt), TE.encode(JSON.stringify(obj))); return JSON.stringify({ s: toB64(salt), i: toB64(iv), c: toB64(ct) }); }
 async function unseal(pw, blob) { const o = JSON.parse(blob); return JSON.parse(TD.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(o.i) }, await vkey(pw, fromB64(o.s)), fromB64(o.c)))); }
-const VAULT = "gfc_vault";
+let VAULT = "gfc_vault";
 let tries = 0;
 
 /* ---------- login: fixed username and password from config.js ---------- */
 const A = window.GFC_ADMIN || {};
 let PW = "";
 async function checkCreds(u, p) {
+  u = u.trim().toLowerCase();
+  const acc = [A, ...(A.more || [])].find(x => x.user === u) || A;
   const k = await crypto.subtle.importKey("raw", TE.encode(p), "PBKDF2", false, ["deriveBits"]);
-  const got = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: fromB64(A.salt), iterations: A.iter, hash: "SHA-256" }, k, 256)), want = fromB64(A.hash);
+  const got = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: fromB64(acc.salt), iterations: A.iter, hash: "SHA-256" }, k, 256)), want = fromB64(acc.hash);
   let d = got.length ^ want.length; for (let i = 0; i < want.length; i++) d |= got[i] ^ want[i];
-  return d === 0 && u.trim().toLowerCase() === A.user;
+  return d === 0 && u === acc.user;
 }
 function showLogin(note) {
   PW = ""; cfg = null;
@@ -130,7 +132,7 @@ function showLogin(note) {
     e.preventDefault(); const btn = form.querySelector("button"); btn.disabled = true;
     if (tries) await new Promise(r => setTimeout(r, Math.min(tries, 6) * 1000));
     if (!A.hash || !(await checkCreds(us.value, pw.value))) { tries++; btn.disabled = false; return flash(msg, "Incorrect username or password.", false); }
-    tries = 0; PW = pw.value; const v = localStorage.getItem(VAULT);
+    tries = 0; PW = pw.value; const who = us.value.trim().toLowerCase(); VAULT = who === A.user ? "gfc_vault" : "gfc_vault_" + who; const v = localStorage.getItem(VAULT);
     if (!v) return setupView();
     try { cfg = await unseal(PW, v); await gh(""); sessionStorage.setItem("gfc_gh", JSON.stringify(cfg)); start(); }
     catch (err) { cfg = null; setupView(err.status === 401 ? "The saved GitHub token has expired or was revoked. Add a new one." : err.name === "OperationError" || err instanceof SyntaxError ? "The saved GitHub connection was made with an older password. Connect again." : err.message); }
@@ -200,6 +202,7 @@ function formView(body, col, item, pre) {
   cfg.fields.forEach(([key, label, kind, extra]) => {
     let inp;
     if (kind === "select") { inp = el("select", { id: "f_" + key }, extra.map((o, i) => Array.isArray(o) ? el("option", { value: o[0] }, o[1]) : el("option", { value: extra === SERVICES ? String(i) : o }, o))); }
+    else if (col === "jobs" && key === "description") inp = GFCRich.editor();
     else if (kind.startsWith("textarea")) inp = el("textarea", { id: "f_" + key, class: kind.includes("big") ? "big" : "" });
     else inp = el("input", { id: "f_" + key, type: "text" });
     const v = src[key]; inp.value = v != null ? (Array.isArray(v) ? v.join("\n") : v) : (kind === "select" ? inp.value : "");
@@ -221,6 +224,7 @@ function formView(body, col, item, pre) {
 
 function accountView(body) {
   const off = el("button", { class: "dng sm", onclick: () => { if (!confirm("Remove the saved GitHub connection from this browser?")) return; localStorage.removeItem(VAULT); sessionStorage.removeItem("gfc_gh"); cfg = null; showLogin(); } }, "Disconnect GitHub on this browser");
+  off.hidden = !!gfcDoc("jobs");
   body.append(el("div", { class: "card" }, el("h3", { style: "margin-top:0" }, "Connected repository"), el("p", {}, cfg.repo + " (branch " + cfg.branch + ")"),
     el("p", { class: "hint" }, "Every save is a commit to this repository. GitHub Pages usually shows the change within a minute or two."), el("div", { class: "bar" }, off)),
     el("div", { class: "card" }, el("h3", { style: "margin-top:0" }, "Admin login"), el("p", { class: "hint", style: "margin:0" }, "The username and password are fixed in admin/ronqvqm3115r/config.js. See the README section \"Changing the admin password\".")));

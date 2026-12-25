@@ -1,7 +1,7 @@
 /* WhatsApp links + floating button, and the live footer */
 (function(){
 /* >>> SET YOUR WHATSAPP NUMBER HERE: country code + number, digits only (e.g. 919876543210) <<< */
-const WA_NUMBER="910000000000";
+const WA_NUMBER="919560697424";
 const WA_TEXT="Hello Global Finance Consultancy, I would like to know more about your services.";
 const link="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(WA_TEXT);
 const ICON=document.querySelector(".wai").outerHTML;

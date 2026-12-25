@@ -1,5 +1,6 @@
 /* content published from the admin page is stored in /content/*.json in the repo */
-const GD=(n,ok)=>fetch("content/"+n+".json?t="+(Date.now()/6e4|0)).then(r=>r.ok?r.json():[]).then(a=>Array.isArray(a)?a.filter(ok).sort((x,y)=>(y.createdAt||"").localeCompare(x.createdAt||"")):[]).catch(()=>[]);
+const GF=n=>fetch("content/"+n+".json?t="+(Date.now()/6e4|0)).then(r=>r.ok?r.json():[]);
+const GD=(n,ok)=>(gfcDoc(n)?fetch(gfcDoc(n),{cache:"no-store"}).then(r=>r.ok?r.json().then(d=>JSON.parse(d.fields.json.stringValue)):GF(n)).catch(()=>GF(n)):GF(n)).then(a=>Array.isArray(a)?a.filter(ok).sort((x,y)=>(y.createdAt||"").localeCompare(x.createdAt||"")):[]).catch(()=>[]);
 const GB=t=>{const o=[];String(t).replace(/\r/g,"").split(/\n{2,}/).forEach(c=>{c=c.trim();if(!c)return;if(/^##\s+/.test(c)){o.push("h:"+c.replace(/^##\s+/,"").replace(/\n+/g," "));return}const L=c.split("\n");if(L.every(l=>/^[-*]\s+/.test(l.trim()))){o.push("l:"+L.map(l=>l.trim().replace(/^[-*]\s+/,"").replace(/\|/g,"/")).join("|"));return}o.push(c.replace(/\n/g," "))});return o};
 
 (function(){const gh=document.getElementById("gh");

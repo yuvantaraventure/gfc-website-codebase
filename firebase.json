@@ -1,0 +1,3 @@
+{"firestore":{"rules":"firestore.rules"},
+ "hosting":{"public":".","ignore":["firebase.json","firestore.rules","server.js","package.json","*.md","admin/admin.js","admin/index.html","data/**","**/.*","**/.*/**"],
+  "headers":[{"source":"**/*.@(js|css|json|html)","headers":[{"key":"Cache-Control","value":"no-cache"}]}]}}

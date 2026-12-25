@@ -1,6 +1,6 @@
 /* Careers page (job openings) + site notices, read from content/jobs.json and content/notices.json */
 (function(){
-const MAIL="careers@globalfinanceconsultancy.com";
+const MAIL="hr@globalfinanceconsultancy.com";
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 PG.careers=["#jobs"];ALL.push("#jobs");
 
@@ -11,7 +11,7 @@ function paintJobs(list){const box=document.getElementById("jl");
  if(!list.length)return empty(box);
  box.replaceChildren(...list.map(j=>{const c=mk("article","jb");c.append(mk("h3",null,j.title));
   const ch=mk("div","ch");[j.type,j.location,j.department].filter(Boolean).forEach(x=>ch.append(mk("span",null,x)));c.append(ch);
-  String(j.description).split(/\n{2,}/).forEach(t=>{t=t.trim();if(t)c.append(mk("p",null,t))});
+  GFCRich.show(c,j.description);
   const a=mk("a","ap","Apply now");
   a.href=j.applyUrl||("mailto:"+j.applyEmail+"?subject="+encodeURIComponent("Application: "+j.title));
   if(j.applyUrl){a.target="_blank";a.rel="noopener noreferrer"}

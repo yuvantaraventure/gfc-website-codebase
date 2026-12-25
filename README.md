@@ -17,6 +17,9 @@ Open any page of the site, press F12 > Console, run the line below with your new
 ```
 After a password change, each browser asks once to reconnect the GitHub token.
 
+## Two admin accounts
+`admin` (original password) and `admin2` (under `more` in `config.js`). Each browser connects its GitHub token once per account. To change admin2's password, run the line above and paste the values into its entry.
+
 ## What it publishes
 Each save is a commit to `content/blogs.json`, `content/services.json`, `content/jobs.json` or `content/notices.json`. GitHub Pages shows it after about 1-2 minutes.
 - Services: edit any original service or add new ones (cards, menus, footer, service page, enquiry list). Deleting an edit restores the original
