@@ -1,0 +1,341 @@
+/* Dark view: follows the visitor's device setting */
+@media screen and (prefers-color-scheme:dark){
+html:root{color-scheme:dark}
+html body{background:#0b1220;color:#dbe3ef}
+html input,html select,html textarea{background:#111b2e;color:#eef2f8;border-color:#2b3b58}
+html body{background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+html header{background:hsla(218,42%,9%,1);border-bottom:1px solid hsla(217,30%,24%,1)}
+html .btn.o{background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+html .btn.o:hover{background:hsla(218,42%,14%,1)}
+html .stats{background:hsla(218,42%,14%,1);border-bottom:1px solid hsla(217,30%,24%,1)}
+html .stats b{color:hsla(215,30%,93%,1)}
+html .stats span{color:hsla(215,30%,76%,1)}
+html .alt{background:hsla(218,42%,14%,1)}
+html h2{color:hsla(215,30%,93%,1)}
+html .sub{color:hsla(215,30%,76%,1)}
+html .tabs button{border:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+html .tabs button.on{border-color:hsla(217,30%,24%,1)}
+html .tabs button:hover{border-color:hsla(217,30%,24%,1)}
+html .card{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .card:hover{border-color:hsla(217,30%,24%,1)}
+html .card h3{color:hsla(215,30%,93%,1)}
+html .card p{color:hsla(215,30%,76%,1)}
+html .card em{color:hsla(38,90%,66%,1)}
+html .step{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .step i{background:hsla(218,42%,14%,1);color:hsla(215,30%,93%,1)}
+html .step.on{border-color:hsla(217,30%,24%,1)}
+html #sd{color:hsla(215,30%,76%,1)}
+html .why div{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .why b{color:hsla(215,30%,93%,1)}
+html .why p{color:hsla(215,30%,76%,1)}
+html .chips span{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .cta{background:hsla(218,42%,14%,1);border:1px solid hsla(217,30%,24%,1)}
+html details{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html summary{color:hsla(215,30%,93%,1)}
+html details p{color:hsla(215,30%,76%,1)}
+html input,html select,html textarea{border:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+html input:focus,html select:focus,html textarea:focus{outline:2px solid hsla(217,30%,24%,1);border-color:hsla(217,30%,24%,1)}
+html #ok{background:hsla(218,42%,14%,1)}
+html .md{background:hsla(218,42%,9%,1)}
+html .md h3{color:hsla(215,30%,93%,1)}
+html .md ul{color:hsla(215,30%,76%,1)}
+html .x{background:hsla(218,42%,9%,1)}
+html .pan{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .pan h3{color:hsla(215,30%,93%,1)}
+html .bar span{background:hsla(218,42%,14%,1)}
+html .rev blockquote{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .rev cite{color:hsla(215,30%,76%,1)}
+html .rev cite b{color:hsla(215,30%,93%,1)}
+html .dots button{background:hsla(218,42%,14%,1)}
+html .note{color:hsla(215,30%,76%,1)}
+html .so a{background:hsla(218,42%,9%,0.12)}
+html .fb{border-top:1px solid hsla(217,30%,24%,0.18)}
+html .ck li{border-bottom:1px solid hsla(217,30%,24%,1)}
+html .ck li::before{color:hsla(38,90%,66%,1)}
+html aside{background:hsla(218,42%,14%,1);border:1px solid hsla(217,30%,24%,1)}
+html aside h3{color:hsla(215,30%,93%,1)}
+html aside a:hover{background:hsla(218,42%,9%,1)}
+html .sec{color:hsla(215,30%,93%,1)}
+html .blk:hover{border-color:hsla(217,30%,24%,1)}
+html .blk{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .blk h3{color:hsla(215,30%,93%,1)}
+html .blk p{color:hsla(215,30%,76%,1)}
+html .lead{color:hsla(38,90%,66%,1)}
+html #sv .it,html #cdoc .it{color:hsla(215,30%,93%,1)}
+html .vs{background:hsla(218,42%,11%,1);border-bottom:1px solid hsla(217,30%,24%,1)}
+html .vs button{background:hsla(218,42%,9%,1)}
+html .vs button.on{border-color:hsla(217,30%,24%,1)}
+html .tabs2{border-bottom:2px solid hsla(217,30%,24%,1)}
+html .tabs2 button{color:hsla(215,30%,76%,1)}
+html .tabs2 button.on{color:hsla(38,90%,66%,1);border-color:hsla(217,30%,24%,1)}
+html .mbtn{border:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+html .mbtn:hover,html .mbtn.on{background:hsla(218,42%,14%,1);border-color:hsla(217,30%,24%,1)}
+html .nl{color:hsla(215,30%,93%,1)}
+html .nl:hover{color:hsla(38,90%,66%,1)}
+html .pn{background:hsla(218,42%,9%,1);border-top:1px solid hsla(217,30%,24%,1);border-bottom:3px solid hsla(217,30%,24%,1)}
+html .pn h4{color:hsla(38,90%,66%,1);border-bottom:1px solid hsla(217,30%,24%,1)}
+html .pn a.it2:hover{background:hsla(218,42%,14%,1)}
+html .pn a.it2 b{color:hsla(215,30%,93%,1)}
+html .pn a.it2 span{color:hsla(215,30%,76%,1)}
+html .gl{background:hsla(218,42%,14%,1);border:1px solid hsla(217,30%,24%,1)}
+html .gl h3{color:hsla(215,30%,93%,1)}
+html #sv .blk h3::before{color:hsla(38,90%,66%,1)}
+html .mr{color:hsla(38,90%,66%,1)}
+@media (max-width: 1080px){html .mbtn{border:1px solid hsla(217,30%,24%,1)}
+}
+html #pick button[aria-pressed="true"]{background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+html [data-d="1"] .hero{background:hsla(218,42%,14%,1);color:hsla(215,30%,93%,1)}
+html [data-d="1"] .hero h1{color:hsla(215,30%,93%,1)}
+html [data-d="1"] .hero p{color:hsla(215,30%,76%,1)}
+html [data-d="1"] .hero .btn.o{border:1px solid hsla(217,30%,24%,1)}
+html [data-d="1"] .stats{background:hsla(218,42%,9%,1)}
+html [data-d="1"] .stats div{border-right:1px solid hsla(217,30%,24%,1)}
+html [data-d="1"] .card,html [data-d="1"] .why div,html [data-d="1"] .step{border-color:hsla(217,30%,24%,1)}
+html [data-d="1"] .card .t{border-bottom:1px solid hsla(217,30%,24%,1)}
+html [data-d="2"] .btn.o{color:hsla(215,30%,93%,1)}
+html [data-d="2"] .top{background:hsla(218,42%,9%,1);color:hsla(215,30%,76%,1);border-bottom:1px solid hsla(217,30%,24%,1)}
+html [data-d="2"] .top a:hover{color:hsla(215,30%,93%,1)}
+html [data-d="2"] .hero{background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+html [data-d="2"] .hero p{color:hsla(215,30%,76%,1)}
+html [data-d="2"] .stats{background:hsla(218,42%,9%,1);border-block:1px solid hsla(217,30%,24%,1)}
+html [data-d="2"] section.alt{background:hsla(218,42%,9%,1);border-top:1px solid hsla(217,30%,24%,1)}
+html [data-d="2"] .card{border-top:1px solid hsla(217,30%,24%,1)}
+html [data-d="2"] .card h3{color:hsla(215,30%,93%,1)}
+html [data-d="2"] .why div{border-top:1px solid hsla(217,30%,24%,1)}
+html [data-d="2"] .step{border-top:1px solid hsla(217,30%,24%,1)}
+html [data-d="2"] .cta{border-block:2px solid hsla(217,30%,24%,1)}
+html [data-d="2"] .ph{background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1);border-bottom:1px solid hsla(217,30%,24%,1)}
+html [data-d="2"] .ph p{color:hsla(215,30%,76%,1)}
+html [data-d="2"] aside{border-color:hsla(217,30%,24%,1) currentcolor currentcolor}
+html [data-d="3"] header{border-top:4px solid hsla(217,30%,24%,1)}
+html [data-d="3"] .hero{background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1);border-bottom:1px solid hsla(217,30%,24%,1)}
+html [data-d="3"] .hero p{color:hsla(215,30%,76%,1)}
+html [data-d="3"] .hero .btn.o{border:1px solid hsla(217,30%,24%,1)}
+html [data-d="3"] .card{border-bottom:1px solid hsla(217,30%,24%,1)}
+html [data-d="3"] .card h3{color:hsla(38,90%,66%,1)}
+html [data-d="3"] .why{border:1px solid hsla(217,30%,24%,1)}
+html [data-d="3"] .why div{border-right:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,9%,1)}
+html [data-d="3"] .ph{background:hsla(218,42%,14%,1);color:hsla(215,30%,93%,1);border-bottom:1px solid hsla(217,30%,24%,1)}
+html [data-d="3"] .ph p{color:hsla(215,30%,76%,1)}
+html [data-d="4"] .btn.o{border:1px solid hsla(217,30%,24%,1)}
+html [data-d="4"] .top{border-bottom:1px solid hsla(217,30%,24%,0.133)}
+html [data-d="4"] .card{background:hsla(218,42%,14%,1)}
+html [data-d="4"] .step{background:hsla(218,42%,14%,1)}
+html [data-d="4"] aside a{border:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,9%,1)}
+html #hire{border-bottom:1px solid hsla(217,30%,24%,0.18)}
+html [data-d="4"] #global .chips span{border:1px solid hsla(217,30%,24%,0.333)}
+html [data-d="4"] header{border-bottom:1px solid hsla(217,30%,24%,0.1)}
+html .nav .mbtn:hover,html .yd summary:hover,html .yl:hover{background:hsla(218,42%,9%,0.08)}
+html .yd > div{border:1px solid hsla(217,30%,24%,0.15)}
+html .yd > div a:hover{background:hsla(218,42%,9%,0.08)}
+html .yo{border:1px solid hsla(217,30%,24%,0.25)}
+html [data-d="4"] #services,html [data-d="4"] #about{background:hsla(218,42%,9%,1)}
+html .pk{background:hsla(218,42%,11%,1);color:hsla(215,30%,93%,1)}
+html .pk button{background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+html .pk button[aria-pressed="true"]{border-color:hsla(217,30%,24%,1)}
+html .sub2{color:hsla(215,30%,76%,1)}
+html .s1{border:1px solid hsla(217,30%,24%,1)}
+html .s1 nav button{background:hsla(218,42%,14%,1);border-bottom:1px solid hsla(217,30%,24%,1);color:hsla(215,30%,93%,1)}
+html .s2 > div{border-top:4px solid hsla(217,30%,24%,1)}
+html .s2 a{border-bottom:1px solid hsla(217,30%,24%,1)}
+html .s2 a b{color:hsla(215,30%,93%,1)}
+html .s2 a span{color:hsla(215,30%,76%,1)}
+html .s3 a{border-bottom:1px solid hsla(217,30%,24%,1)}
+html .s3{border-top:2px solid hsla(217,30%,24%,1)}
+html .s3 b{color:hsla(215,30%,93%,1)}
+html .s3 span{color:hsla(215,30%,76%,1)}
+html .s3 a:hover{background:hsla(218,42%,14%,1)}
+html .s4{background:hsla(218,42%,14%,1);border:1px solid hsla(217,30%,24%,1)}
+html .s4 a{background:hsla(218,42%,9%,1)}
+html .s4 b{color:hsla(215,30%,93%,1)}
+html .s4 span{color:hsla(215,30%,76%,1)}
+html .s4 a:hover{background:hsla(218,42%,14%,1)}
+html .a1 .row5{border-block:1px solid hsla(217,30%,24%,1)}
+html .a1 .row5 > div + div{border-left:1px solid hsla(217,30%,24%,1)}
+html .row5 b{color:hsla(215,30%,93%,1)}
+html .row5 span{color:hsla(215,30%,76%,1)}
+html .a2 blockquote{color:hsla(215,30%,93%,1)}
+html .a3 .panel > div + div{border-top:1px solid hsla(217,30%,24%,0.15)}
+html #why,html #process{background:hsla(218,42%,9%,1)}
+html #process{background:hsla(218,42%,14%,1)}
+html .gx .eb{background:hsla(218,42%,11%,1)}
+html .gx h2{color:hsla(215,30%,93%,1)}
+html .gx .gs{color:hsla(215,30%,76%,1)}
+html .wc article{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .wc .ph2{background:hsla(218,42%,14%,1)}
+html .wc h3{color:hsla(215,30%,93%,1)}
+html .wc p{color:hsla(215,30%,76%,1)}
+html .gb a i{background:hsla(218,42%,9%,1)}
+html .pf .st{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .pf h3{color:hsla(215,30%,93%,1)}
+html .pf p{color:hsla(215,30%,76%,1)}
+html #process.pp{background:linear-gradient(hsla(218,42%,9%,1) 0%, hsla(218,42%,11%,1) 40%, hsla(218,42%,11%,1) 100%)}
+html #process .pt h2{color:hsla(215,30%,93%,1)}
+html #process .pt p{color:hsla(215,30%,93%,1)}
+html #process .pc{border:1px solid hsla(217,30%,24%,1);background:linear-gradient(135deg, hsla(218,42%,14%,1) 0%, hsla(218,42%,11%,1) 42%, hsla(218,42%,14%,1) 100%);color:hsla(215,30%,93%,1)}
+html #process .pc h3{color:hsla(215,30%,93%,1)}
+html #process .pc p{color:hsla(215,30%,76%,1)}
+html #process .bd{background:hsla(218,42%,14%,1)}
+html #process .pr{color:hsla(215,30%,93%,1)}
+html #process .tt{background:hsla(218,42%,14%,1)}
+html #process .tt b{color:hsla(215,30%,93%,1)}
+html #process .tt::after{background:hsla(218,42%,14%,1)}
+html #process .lr > div{color:hsla(215,30%,93%,1)}
+html #process .lr .tr{background:hsla(218,42%,14%,1)}
+html #why.wy{background:hsla(218,42%,11%,1)}
+html #why .yp{color:hsla(215,30%,76%,1)}
+html #why h2{color:hsla(215,30%,93%,1)}
+html #why .ys{color:hsla(215,30%,93%,1)}
+html #why .yc{border:1px solid hsla(217,30%,24%,1);background:linear-gradient(180deg,hsla(218,42%,9%,1) 28%,var(--t) 100%)}
+html #why .yc h3{color:hsla(215,30%,76%,1)}
+html body #services.nw{background:linear-gradient(135deg, hsla(218,42%,11%,1) 0%, hsla(218,42%,11%,1) 55%, hsla(218,42%,14%,1) 100%)}
+html .nw .np{border:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,9%,0.5);color:hsla(215,30%,76%,1)}
+html .nw h2{color:hsla(215,30%,93%,1)}
+html .nw .ns{color:hsla(215,30%,93%,1)}
+html .nw .nt{border:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,11%,1)}
+html .nw .nt button{color:hsla(215,30%,76%,1)}
+html .nw .nc{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .nw .nh{border-bottom:1px dotted hsla(217,30%,24%,1)}
+html .nw .nh h3{color:hsla(215,30%,93%,1)}
+html .nw .nc p{color:hsla(215,30%,76%,1)}
+html body[data-d="4"] .btn.o{border:1px solid hsla(217,30%,24%,1)}
+html h2,html h3{color:hsla(215,30%,93%,1)}
+html body #contact.ct{background:linear-gradient(135deg, hsla(218,42%,11%,1) 0%, hsla(218,42%,11%,1) 60%, hsla(218,42%,11%,1) 100%)}
+html .ct .np{border:1px solid hsla(217,30%,24%,0.333)}
+html .ct .cic{background:hsla(218,42%,9%,0.08)}
+html .ct .cq{border-top:1px solid hsla(217,30%,24%,0.16)}
+html .ct .cf{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .ct .cf h3{color:hsla(215,30%,93%,1)}
+html .ct .cd{color:hsla(215,30%,76%,1)}
+html .ct form label{color:hsla(215,30%,93%,1)}
+html .ct form input:not([type="radio"]),html .ct form select,html .ct form textarea{border:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+html .ct legend{color:hsla(215,30%,93%,1)}
+html .ct fieldset span{border:1px solid hsla(217,30%,24%,1);color:hsla(215,30%,93%,1);background:hsla(218,42%,9%,1)}
+html .ct fieldset input:checked + span{border-color:hsla(217,30%,24%,1)}
+html .ct #ok{background:hsla(218,42%,11%,1)}
+html .ct .cy h3,html .ct .cz h3{color:hsla(215,30%,93%,1)}
+html .ct .cwg div{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .ct .cwg b{color:hsla(215,30%,93%,1)}
+html .ct .cwg span{color:hsla(215,30%,76%,1)}
+html .ct .cch button{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1);color:hsla(215,30%,93%,1)}
+html .gn > a:hover,html .dd > button:hover,html .dd.o > button,html .gn > a.on{background:hsla(218,42%,9%,0.11)}
+html .dp{background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+@media (min-width: 981px) and (hover: hover){html .dd:hover > button{background:hsla(218,42%,9%,0.11)}
+}
+html .dp a:hover{background:hsla(218,42%,11%,1)}
+html .dp a b{color:hsla(215,30%,93%,1)}
+html .dp a span{color:hsla(215,30%,76%,1)}
+html .mgi h4{border-bottom:1px solid hsla(217,30%,24%,1)}
+html .gb{background:hsla(218,42%,9%,0.11)}
+html #sv{background:linear-gradient(hsla(218,42%,11%,1), hsla(218,42%,9%,1) 40%, hsla(218,42%,11%,1))}
+html .sx .pill{color:hsla(215,30%,93%,1)}
+html .sx h2{color:hsla(215,30%,93%,1)}
+html .sx .in{color:hsla(215,30%,76%,1)}
+html .sc{border:1px solid hsla(217,30%,24%,1);background:linear-gradient(135deg, hsla(218,42%,11%,1), hsla(218,42%,9%,1) 52%, hsla(218,42%,11%,1))}
+html .sc i{background:hsla(218,42%,11%,1)}
+html .sc h3{color:hsla(215,30%,93%,1)}
+html .sc p{color:hsla(215,30%,76%,1)}
+html .sy div{border:1px solid hsla(217,30%,24%,1);background:linear-gradient(160deg, hsla(218,42%,11%,1), hsla(218,42%,11%,1))}
+html .sy b{color:hsla(215,30%,93%,1)}
+html .sy span{color:hsla(215,30%,76%,1)}
+html .sb a{background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+html .sf details{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .sf details[open]{background:hsla(218,42%,11%,1)}
+html .sf summary{color:hsla(215,30%,93%,1)}
+html .sf p{color:hsla(215,30%,76%,1)}
+html .sx .ot a{border:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+html #blog,html #bp,html #bh{background:linear-gradient(hsla(218,42%,11%,1), hsla(218,42%,9%,1) 45%, hsla(218,42%,11%,1))}
+html .bt.t2{background:linear-gradient(135deg, hsla(218,42%,9%,1), hsla(218,42%,14%,1));color:hsla(215,30%,93%,1)}
+html .bt::after{background:hsla(218,42%,9%,0.15)}
+html .mt{color:hsla(215,30%,76%,1)}
+html .lt h2{color:hsla(215,30%,93%,1)}
+html .lt p{color:hsla(215,30%,76%,1)}
+html .bh2{color:hsla(215,30%,93%,1)}
+html .bi{border-bottom:1px solid hsla(217,30%,24%,1)}
+html .bi h3 a{color:hsla(215,30%,93%,1)}
+html .bi p{color:hsla(215,30%,76%,1)}
+html .sd > div{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .sd h4{color:hsla(215,30%,93%,1)}
+html .sr input{border:1px solid hsla(217,30%,24%,1)}
+html .cats button{border:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+html .cats button.on,html .cats button:hover{background:hsla(218,42%,11%,1)}
+html .sd input,html .sd textarea{border:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,11%,1)}
+html .ar h2{color:hsla(215,30%,93%,1)}
+html .ar p{color:hsla(215,30%,76%,1)}
+html .ar ul{color:hsla(215,30%,76%,1)}
+html .ar .kw span{background:hsla(218,42%,11%,1);color:hsla(215,30%,93%,1)}
+html .ar .bn a{background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+html .rel a{color:hsla(215,30%,93%,1)}
+html .gfs a{background:hsla(218,42%,9%,1)}
+html .gfn a{border:1px solid hsla(217,30%,24%,0.2)}
+html .gfk{border-top:1px solid hsla(217,30%,24%,0.12)}
+html .ar details{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .ar details[open]{background:hsla(218,42%,11%,1)}
+html .ar summary{color:hsla(215,30%,93%,1)}
+html .gnotice{background:hsla(218,42%,11%,1);color:hsla(26,90%,66%,1);border-bottom:1px solid hsla(217,30%,24%,1)}
+html #jobs{background:hsla(218,42%,11%,1)}
+html .jb{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
+html .jb h3{color:hsla(215,30%,93%,1)}
+html .jb .ch span{background:hsla(218,42%,11%,1);color:hsla(215,30%,93%,1)}
+html .jb p{color:hsla(215,30%,76%,1)}
+html .jempty{background:hsla(218,42%,9%,1);border:1px dashed hsla(217,30%,24%,1);color:hsla(215,30%,76%,1)}
+html .fhire{background:hsla(218,42%,9%,0.08)}
+html .nfc p{color:hsla(215,30%,76%,1)}
+html #nfl h3{color:hsla(215,30%,93%,1)}
+html .nfs a{border:1px solid hsla(217,30%,24%,1);color:hsla(215,30%,93%,1)}
+html .nfs a:hover,html .nfs a:focus-visible{background:hsla(218,42%,11%,1)}
+html .xx{color:hsla(215,30%,93%,1)}
+html .xx h1{color:hsla(215,30%,93%,1)}
+html .xx h2{color:hsla(215,30%,93%,1);border-bottom:2px solid hsla(217,30%,24%,1)}
+html .xx h3{color:hsla(215,30%,93%,1)}
+html .xc{background:hsla(218,42%,9%,1)}
+html .xj button{border:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,14%,1);color:hsla(215,30%,93%,1)}
+html .cg span{background:hsla(218,42%,14%,1)}
+html .xr figure{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1);color:hsla(215,30%,93%,1)}
+html .xr cite{color:hsla(215,30%,76%,1)}
+html .an{border-bottom:1px solid hsla(217,30%,24%,1)}
+html .an button{color:hsla(215,30%,93%,1)}
+html .a2c article{background:hsla(218,42%,14%,1)}
+html .a4c article{border-top:3px solid hsla(217,30%,24%,1)}
+html .av article{border:1px solid hsla(217,30%,24%,1)}
+html .sn > button{border:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,9%,1);color:hsla(215,30%,93%,1)}
+html .sd button{background:hsla(218,42%,14%,1)}
+html .cr li{background:hsla(218,42%,9%,1)}
+html .cr > ul:first-of-type li{color:hsla(215,30%,93%,1)}
+html .cr > ul:first-of-type li + li{color:hsla(215,30%,76%,1)}
+html [data-d] #about,html #oa{background:hsla(218,42%,14%,1)}
+html #about section,html #about .abt,html #oa section{background:hsla(218,42%,9%,1)}
+html #oa h2{color:hsla(215,30%,93%,1)}
+html #about .an{background:hsla(218,42%,9%,1)}
+html #about .a2c article{background:hsla(218,42%,14%,1)}
+html #about .a2c article:nth-child(2),html #about .a2c article:nth-child(3){background:hsla(218,42%,11%,1)}
+html #about .a4c article,html #oa .a4c article{background:hsla(218,42%,11%,1)}
+html #oa .a4c h3{color:hsla(215,30%,93%,1)}
+html #about .av article{background:hsla(218,42%,9%,1)}
+html .sx .sg ~ p,html .sx > p:not(.in),html .sx > ul{color:hsla(215,30%,76%,1)}
+html .sx > h3{color:hsla(215,30%,93%,1)}
+html .sc ul{color:hsla(215,30%,76%,1)}
+html .sc .cg span{border:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,9%,1)}
+html .tx{border:1px solid hsla(217,30%,24%,1);background:hsla(218,42%,9%,1)}
+html .tx li{background:linear-gradient(135deg, hsla(218,42%,11%,1), hsla(218,42%,9%,1) 60%, hsla(218,42%,11%,1));border:1px solid hsla(217,30%,24%,1);color:hsla(215,30%,93%,1)}
+html .tx li::before{background:hsla(218,42%,11%,1)}
+html .rich h4{color:hsla(215,30%,93%,1)}
+html #reviews{background:hsla(218,42%,14%,1)}
+html #reviews .xt{color:hsla(215,30%,93%,1)}
+html #reviews .xr figure{background:hsla(218,42%,9%,1);border-color:hsla(217,30%,24%,1) hsla(217,30%,24%,1) hsla(217,30%,24%,1) rgb(242, 106, 29)}
+html #reviews .xr figure :is(h3, h4, strong){color:hsla(215,30%,93%,1)}
+html #reviews .xr blockquote{color:hsla(215,30%,76%,1)}
+html #reviews .xr .more-btn{color:hsla(215,30%,76%,1)}
+html #reviews .xr cite{border-top:1px solid hsla(217,30%,24%,1);color:hsla(215,30%,76%,1)}
+html #reviews .sn > button{background:hsla(218,42%,9%,1);border-color:hsla(217,30%,24%,1);color:hsla(215,30%,93%,1)}
+html :is(#oa, #about) section:has(> .a4c){background:hsla(218,42%,11%,1)}
+html :is(#oa, #about) section:has(> .a4c) > h2{color:hsla(215,30%,93%,1)}
+html :is(#oa, #about) section:has(> .a4c) > p{color:hsla(215,30%,76%,1)}
+html :is(#oa, #about) .a4c article{background:hsla(218,42%,9%,1);border-color:hsla(217,30%,24%,1) currentcolor currentcolor}
+html :is(#oa, #about) .a4c h3{color:hsla(215,30%,93%,1)}
+html :is(#oa, #about) .a4c p{color:hsla(215,30%,76%,1)}
+/* text and chart colours that are set from JavaScript */
+html #bars{--navy:#e8eef8;--mu:#a9b6cc}
+html #dsvg circle[stroke="#10294d"],html #dsvg circle[stroke="var(--navy)"]{stroke:#3f63a8}
+html #lg i[style*="#10294d"],html #lg i[style*="var(--navy)"]{background:#3f63a8!important}
+}
