@@ -23,9 +23,12 @@ const T=[['Anti-dumping',
  p('As duties have fallen, governments have turned more often to such rules, and businesses that trade across several countries must follow several sets of requirements.')+
  p('GFC helps in three ways:')+
  ul(['<b>Impact assessment:</b> we study how an existing or proposed measure affects the client’s business.','<b>Response and representation:</b> we prepare submissions and put the client’s case to the authorities in investigations and consultations.','<b>Compliance after notification:</b> we guide clients through the changes to processes, documents, labelling or certification that a new measure requires.'])]];
+const wire=box=>box.querySelectorAll('button[data-tr]').forEach(b=>b.onclick=()=>document.getElementById(isNaN(b.dataset.tr)?b.dataset.tr:'tr-'+b.dataset.tr).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+const others=n=>`<h2 class="sec">Explore other services</h2><div class="ot">${[0,11,4,3].filter(i=>i!==n&&S[i]).map(i=>`<a href="#service-${i}">${S[i][1]}</a>`).join('')}</div>`;
 function render(){
+ const box=document.getElementById('svb'),n=+(location.hash.match(/^#service-(4|11)$/)||[])[1],g=window.GFC_PAGES&&GFC_PAGES[n];
+ if(g){box.innerHTML=`<div class="sx tr tr-doc"><span class="pill">${g.pill}</span><h2>${g.title}</h2>${g.html}<div class="sb"><h3>${g.contact[0]}</h3>${g.contact[1]}<a href="#contact" data-enq>Talk to an Expert</a></div>${others(n)}</div>`;wire(box);return}
  if(location.hash!=='#service-0')return;
- const box=document.getElementById('svb');
  box.innerHTML=`<div class="sx tr"><span class="pill">Trade &amp; Compliance</span><h2>Anti-Dumping &amp; Trade Remedies</h2>
  <p class="tr-kicker">Global Finance Consultancy: Trade Remedies Profile</p>`+
  block('tr-about','<h3 class="tr-h">About us</h3>'+
@@ -40,7 +43,7 @@ function render(){
  ul(['<b>All sides of a case:</b> we have worked for domestic producers, exporters and importers, so we know how each party’s evidence will be read.','<b>Start to finish:</b> one team handles data, filing, hearings and follow-up until the duty is notified.','<b>Careful preparation:</b> each application is built on verifiable data before it is filed.','<b>Broad sector knowledge:</b> chemicals, petrochemicals, rubber, pharmaceuticals, machinery and MSMEs.']))+
  `<div class="sb"><h3>Talk to a trade remedies specialist</h3><p>Share your requirement and we will get back with clear next steps.</p><a href="#contact" data-enq>Talk to an Expert</a></div>
  <h2 class="sec">Explore other services</h2><div class="ot">${[11,4,3].filter(i=>S[i]).map(i=>`<a href="#service-${i}">${S[i][1]}</a>`).join('')}</div></div>`;
- box.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>document.getElementById('tr-'+b.dataset.tr).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+ wire(box);
 }
 addEventListener('hashchange',render);
 /* The blog loader redraws the page after a delay, which would undo this layout and the other service pages. */
