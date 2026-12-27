@@ -6,7 +6,6 @@ q('#about').innerHTML='<div class="xw xx" id="ab-top">'+GFC.about+'</div>';
 [...document.querySelectorAll('#about h2,#about h3')].find(h=>/Why GFC/.test(h.textContent)).id='ab-why';
 [...q('#reviews').children].forEach(c=>c.hidden=true);q('#reviews').insertAdjacentHTML('beforeend','<div class="xw"><h2 class="xt">What clients say</h2><div class="xr">'+GFC.reviews+'</div></div>');
 q('#careers').innerHTML='<div class="xw xx">'+GFC.careers+'<p><a class="btn" href="mailto:hr@globalfinanceconsultancy.com">Send your CV</a></p></div>';
-q('#services').insertAdjacentHTML('afterbegin','<img class="xlogo" src="assets/0cb134cad8.png" alt="Global Finance Consultancy logo">');
 q('.hero h1').insertAdjacentHTML('beforebegin','<p class="xbrand">GLOBAL FINANCE CONSULTANCY</p>');
 /* Connect only */
 q('#hire h2').textContent='Connect with us';q('#hire [data-go="Hire"]').remove();

@@ -2,8 +2,8 @@
 /* Careers: its own page only */
 if(!ALL.includes('#careers'))ALL.push('#careers');
 /* Home invitation */
-q('#hire').insertAdjacentHTML('beforebegin','<section id="join"><div class="jn"><div><h2>Shape Your Future with GFC</h2><p>Global assignments, real learning and room to grow. Find the role that fits you.</p></div><a href="#careers">View open positions</a></div></section>');
-ALL.push('#join');PG.home.splice(PG.home.indexOf('#hire'),0,'#join');
+q('#hire').insertAdjacentHTML('afterend','<section id="join"><div class="jn"><div><h2>Shape Your Future with GFC</h2><p>Global assignments, real learning and room to grow. Find the role that fits you.</p></div><a href="#careers">View open positions</a></div></section>');
+ALL.push('#join');PG.home.splice(PG.home.indexOf('#hire')+1,0,'#join');
 /* Careers page: group each heading into a panel */
 const c=q('#careers .xx');if(c){c.querySelector('.xj')?.remove();c.classList.add('cr')}
 /* Reviews slider */
