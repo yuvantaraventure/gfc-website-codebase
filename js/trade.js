@@ -1,6 +1,7 @@
 /* Anti-Dumping & Trade Remedies page: wording and order follow the Trade Remedies Profile (PDF). Loaded last. */
 (()=>{
 const img=(n,a)=>`<img class="tr-img" src="assets/trade/${n}.jpg" alt="${a}">`,p=t=>`<p>${t}</p>`,ul=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+const block=(c,h,id='')=>{const m=h.match(/<img[^>]*>/)[0];return `<section class="tr-b ${c}"${id&&` id="${id}"`}><div class="tr-pic">${m}</div><div class="tr-txt">${h.replace(m,'')}</div></section>`};
 const T=[['Anti-dumping',
  p('Dumping happens when goods are exported at a price below their normal value, meaning the price charged in the exporter’s home market or the cost of producing them. The gap between the two is the dumping margin, and an anti-dumping duty is set to close that gap.')+
  p('In India the Directorate General of Trade Remedies (DGTR) under the Ministry of Commerce and Industry investigates dumping, injury to the domestic industry and the link between the two. If it recommends a duty, the Ministry of Finance decides whether to impose it by customs notification.')+
@@ -26,16 +27,17 @@ function render(){
  if(location.hash!=='#service-0')return;
  const box=document.getElementById('svb');
  box.innerHTML=`<div class="sx tr"><span class="pill">Trade &amp; Compliance</span><h2>Anti-Dumping &amp; Trade Remedies</h2>
- <p class="tr-kicker">Global Finance Consultancy: Trade Remedies Profile</p><h3 class="tr-h">About us</h3>`+
+ <p class="tr-kicker">Global Finance Consultancy: Trade Remedies Profile</p>`+
+ block('tr-about','<h3 class="tr-h">About us</h3>'+
  p('Global Finance Consultancy (GFC) advises Indian manufacturers, importers and users on trade remedy law, from the first conversation about a problem to the final customs notification. Our work spans chemicals, petrochemicals, rubber, pharmaceuticals, machinery and the MSME sector.')+
  p('<b>We stay with a client through every stage of a case:</b>')+
  ul(['Gathering and organising production, cost, sales and import data','Testing whether the case is strong enough before a filing is made','Preparing and filing the application','Following up with the authorities and appearing at hearings','Tracking the recommendation through to the duty notification issued by the Ministry of Finance'])+
  img(9,'Container ship at port with global trade routes')+
- p('We also assist producers outside India who face dumped or subsidised imports in their own markets, and exporters and importers who are on the other side of an investigation. GFC is a single point of contact for trade remedy needs.')+
+ p('We also assist producers outside India who face dumped or subsidised imports in their own markets, and exporters and importers who are on the other side of an investigation. GFC is a single point of contact for trade remedy needs.'))+
  `<ul class="tr-stack">${T.map((t,i)=>`<li><button type="button" data-tr="${i}">${t[0]}</button></li>`).join('')}</ul>`+
- T.map((t,i)=>`<section class="tr-sec" id="tr-${i}"><h3 class="tr-h">${t[0]}</h3>${t[1]}</section>`).join('')+
- `<h3 class="tr-h">Why Global Finance Consultancy</h3>`+img(14,'Two consultants reviewing trade data')+
- ul(['<b>All sides of a case:</b> we have worked for domestic producers, exporters and importers, so we know how each party’s evidence will be read.','<b>Start to finish:</b> one team handles data, filing, hearings and follow-up until the duty is notified.','<b>Careful preparation:</b> each application is built on verifiable data before it is filed.','<b>Broad sector knowledge:</b> chemicals, petrochemicals, rubber, pharmaceuticals, machinery and MSMEs.'])+
+ T.map((t,i)=>block('tr-t'+i,`<h3 class="tr-h">${t[0]}</h3>${t[1]}`,'tr-'+i)).join('')+
+ block('tr-whyb','<h3 class="tr-h">Why Global Finance Consultancy</h3>'+img(14,'Two consultants reviewing trade data')+
+ ul(['<b>All sides of a case:</b> we have worked for domestic producers, exporters and importers, so we know how each party’s evidence will be read.','<b>Start to finish:</b> one team handles data, filing, hearings and follow-up until the duty is notified.','<b>Careful preparation:</b> each application is built on verifiable data before it is filed.','<b>Broad sector knowledge:</b> chemicals, petrochemicals, rubber, pharmaceuticals, machinery and MSMEs.']))+
  `<div class="sb"><h3>Talk to a trade remedies specialist</h3><p>Share your requirement and we will get back with clear next steps.</p><a href="#contact" data-enq>Talk to an Expert</a></div>
  <h2 class="sec">Explore other services</h2><div class="ot">${[11,4,3].filter(i=>S[i]).map(i=>`<a href="#service-${i}">${S[i][1]}</a>`).join('')}</div></div>`;
  box.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>document.getElementById('tr-'+b.dataset.tr).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
