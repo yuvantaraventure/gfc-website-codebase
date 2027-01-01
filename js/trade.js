@@ -26,7 +26,7 @@ const T=[['Anti-dumping',
 const wire=box=>box.querySelectorAll('button[data-tr]').forEach(b=>b.onclick=()=>document.getElementById(isNaN(b.dataset.tr)?b.dataset.tr:'tr-'+b.dataset.tr).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 const others=n=>`<h2 class="sec">Explore other services</h2><div class="ot">${[0,11,4,3].filter(i=>i!==n&&S[i]).map(i=>`<a href="#service-${i}">${S[i][1]}</a>`).join('')}</div>`;
 function render(){
- const box=document.getElementById('svb'),n=+(location.hash.match(/^#service-(4|11)$/)||[])[1],g=window.GFC_PAGES&&GFC_PAGES[n];
+ const box=document.getElementById('svb'),n=+(location.hash.match(/^#service-(3|4|11)$/)||[])[1],g=window.GFC_PAGES&&GFC_PAGES[n];
  if(g){box.innerHTML=`<div class="sx tr tr-doc"><span class="pill">${g.pill}</span><h2>${g.title}</h2>${g.html}<div class="sb"><h3>${g.contact[0]}</h3>${g.contact[1]}<a href="#contact" data-enq>Talk to an Expert</a></div>${others(n)}</div>`;wire(box);return}
  if(location.hash!=='#service-0')return;
  box.innerHTML=`<div class="sx tr"><span class="pill">Trade &amp; Compliance</span><h2>Anti-Dumping &amp; Trade Remedies</h2>
