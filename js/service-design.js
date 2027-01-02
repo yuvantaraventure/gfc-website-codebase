@@ -15,7 +15,7 @@ const x=on&&document.querySelector('#svb .sx');if(!x||x.dataset.full||!x.dataset
 const pad='max(18px,calc((100vw - 1180px)/2))';
 css(document.documentElement,'overflow-x:clip');
 css(x,`width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);padding:0 ${pad} 48px;border-radius:0`);
-const h=x.querySelector('header.d6h');css(h,`width:100vw;max-width:none;margin:0 0 32px calc(50% - 50vw);border-radius:0;padding:56px ${pad};min-height:calc(100vh - 90px)`);
+const h=x.querySelector('header.d6h');css(h,`width:100vw;max-width:none;margin:0 0 32px calc(50% - 50vw);border-radius:0;padding:56px ${pad};min-height:min(calc(100vh - 90px),max(60vw,560px))`);
 for(const e of [document.getElementById('sv'),document.getElementById('svb')])css(e,'padding-top:0;margin-top:0;padding-left:0;padding-right:0;max-width:none;width:100%');
 const c=x.querySelector(':scope>div.sb');if(!c)return;
 css(c,`background:#f26a1d;border-radius:24px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px 48px;align-items:center;text-align:left`);
