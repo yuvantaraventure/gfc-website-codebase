@@ -19,9 +19,5 @@ html body #reviews .xr cite b{display:block;border-top:2px dashed #b9a87a;paddin
 @media screen and (prefers-color-scheme:dark){html body #reviews{background:#111b2e}html body #reviews .xt{color:#eef2f8}}
 html body #reviews .xt{text-transform:none}
 html body #reviews .xr figure{transform-origin:50% 11px;transform:rotate(var(--tilt,-1.2deg))}
-html body #reviews .cli{margin-top:36px;text-align:center}
-html body #reviews .cli h3{margin:0 0 16px;font:400 24px/1.3 'Archivo Black',sans-serif;color:#10263f;text-transform:none}
-html body #reviews .cli ul{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:0;padding:0;list-style:none}
-html body #reviews .cli li{padding:12px 22px;background:#fbf6e7;border-bottom:4px solid #e2a52a;border-radius:4px;font:700 16px/1.4 Inter,Arial,sans-serif;color:#10263f}
-html body #reviews .cli a{color:inherit;text-decoration:underline}
-@media screen and (prefers-color-scheme:dark){html body #reviews .cli h3{color:#eef2f8}}
+html body #reviews .xr figcaption b.co{font-size:18px;min-height:64px}
+html body #reviews .xr figcaption b.co::before{content:none}

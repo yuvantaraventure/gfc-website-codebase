@@ -42,3 +42,5 @@ const ad=document.querySelector('.xad');ad.innerHTML=ad.innerHTML.replace(/^(.*?
 const h=[...document.querySelectorAll('.gf h5')].find(e=>e.textContent=='We serve').parentNode;
 h.insertAdjacentHTML('beforeend','<a href="#about">China</a><a href="#about">Thailand</a>');
 h.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();location.hash='about';setTimeout(()=>document.getElementById('global').scrollIntoView(),60)})})();
+/* Home page no longer shows the getting-started path */
+(()=>{const i=PG.home.indexOf('#process');if(i>=0){PG.home.splice(i,1);route()}})();
