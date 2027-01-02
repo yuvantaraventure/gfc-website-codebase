@@ -218,7 +218,7 @@ async function api(req, res, u) {
 
 /* ---------- static files ---------- */
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml" };
-const PUBLIC_TOP = new Set(["index.html", "css", "js", "assets", "admin", "robots.txt", "sitemap.xml", "favicon.ico"]);
+const PUBLIC_TOP = new Set(["index.html", "css", "js", "assets", "articles", "admin", "robots.txt", "sitemap.xml", "favicon.ico"]);
 
 function serveStatic(req, res, u) {
   let rel;
