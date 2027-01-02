@@ -738,3 +738,34 @@ body .svg2:has(.tr){grid-template-columns:minmax(0,1fr)}.svg2:has(.tr)>div,#svb 
 @media(min-width:901px){.tr.tr-doc .tr-pic{position:sticky;top:100px}}
 
 .tr-faq{border:1px solid var(--ln);border-radius:6px;padding:12px 16px;margin:10px 0}.tr-faq summary{cursor:pointer;font-weight:700}
+.gc a{color:inherit;text-decoration:underline}.gc p{margin:10px 0}
+#svb .sx h2,#svb .sx .tr-part,#careers .xx h2,#about .xx h2,#faq h2{font-size:clamp(26px,3vw,38px)!important}
+
+/* Design 6: service pages */
+body.d6 #svb{background:linear-gradient(90deg,#0b1e3df7,#0b1e3de0),var(--d6) center/cover fixed #0b1e3d;color:#fff}
+body.d6 #svb .sx>.pill,body.d6 #svb .sx>h2:not(.sec):not(.tr-part){display:none}
+body.d6 #svb .sx :not(img,button,.sb>a,.d6h,.tr-stack span){color:#fff!important;background-color:transparent!important}
+body.d6 #svb .sx .d6h{background:linear-gradient(90deg,#0b1e3df2,#0b1e3d8c),var(--d6) center/cover;border-radius:18px;padding:clamp(24px,5vw,64px);margin:0 0 40px}
+body.d6 #svb .d6h h2{margin:0;font-size:clamp(30px,5vw,56px)!important;line-height:1.1}
+body.d6 #svb .d6h p{margin:14px 0 40px;font-size:clamp(17px,2vw,22px)}
+body.d6 #svb .d6h ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+body.d6 #svb .sx :is(.d6h li,.tr-tech>div,.sc,.tx,.sy>div,.tr-faq,.sb,.ot a,.tr-table){background:#ffffff1a!important;border:1px solid #ffffff66!important;border-radius:14px}
+body.d6 #svb .sx .d6h li{padding:20px;margin:0;font-weight:700}
+body.d6 #svb .sx :is(th,td){border-color:#ffffff55!important}
+body.d6 #svb .sx .tr-h{border-left-color:#f26a1d}
+body.d6 #svb .sx li::marker{color:#f26a1d}
+@media(max-width:600px){body.d6 #svb .d6h ul{grid-template-columns:1fr}}
+body.d6 #ph{display:none!important}
+body.d6 #sv{background:#0b1e3d;padding:24px 0}
+body.d6 #sv>.w,body.d6 #sv .svg2{background:transparent}
+/* One FAQ style everywhere */
+#fq details{background:#fff;border:1px solid #e3e9f2;border-radius:14px;padding:15px 20px;margin-bottom:10px}
+#fq details[open]{border-left:4px solid #f26a1d;background:#fff8f3}
+#fq summary{font-weight:700;color:#10294d;cursor:pointer;font-size:16px}#fq details[open] summary{color:#d9541a}
+body.d6 #svb .sx .sf details{background:#ffffff1a!important;border:1px solid #ffffff66!important;border-radius:14px;padding:15px 20px}
+body.d6 #svb .sx .sf details[open]{border-left:4px solid #f26a1d!important}
+body.d6 #svb .sx .sf details[open] summary{color:#ffb27d!important}
+/* contact menu above the floating button */
+.wamenu{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px);z-index:56;width:min(280px,calc(100vw - 32px));background:#fff;border-radius:14px;box-shadow:0 12px 32px #0000004d;overflow:hidden}
+.wamenu[hidden]{display:none}.wamenu a{display:block;padding:13px 18px;text-decoration:none;border-bottom:1px solid #e3e9f2}.wamenu a:last-child{border:0}
+.wamenu a:hover,.wamenu a:focus-visible{background:#f1fbf5}.wamenu b{display:block;color:#10294d;font-size:15px}.wamenu small{color:#5b6575;font-size:12.5px;overflow-wrap:anywhere}

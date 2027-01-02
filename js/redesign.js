@@ -28,7 +28,7 @@ const ext=(a,u)=>{a.href=u;a.target='_blank';a.rel='noopener'};
 document.querySelectorAll('.gfn a').forEach(a=>{const k=Object.keys(U).find(k=>a.textContent.trim().startsWith(k));if(k)ext(a,U[k])});
 if(document.querySelector('.gfn a[href^="http"]'))document.querySelector('.xso')?.remove();
 /* address opens in Google Maps, phone can be tapped */
-const ad=document.querySelector('.xad');ad.innerHTML=ad.innerHTML.replace(/^(.*?)<br>/s,(m,t)=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t)}">${t}</a><br>`)+'<br><a href="tel:+919560697424">+91 95606 97424</a>';
+const ad=document.querySelector('.xad');ad.innerHTML=ad.innerHTML.replace(/^(.*?)<br>/s,(m,t)=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t)}">${t}</a><br>`)+'<br><a href="https://wa.me/919560697424" target="_blank" rel="noopener">WhatsApp us</a>';
 /* country names open the global presence map */
 const h=[...document.querySelectorAll('.gf h5')].find(e=>e.textContent=='We serve').parentNode;
 h.insertAdjacentHTML('beforeend','<a href="#about">China</a><a href="#about">Thailand</a>');
