@@ -742,7 +742,7 @@ body .svg2:has(.tr){grid-template-columns:minmax(0,1fr)}.svg2:has(.tr)>div,#svb 
 #svb .sx h2,#svb .sx .tr-part,#careers .xx h2,#about .xx h2,#faq h2{font-size:clamp(26px,3vw,38px)!important}
 
 /* Design 6: service pages */
-body.d6 #svb{background:linear-gradient(90deg,#0b1e3df7,#0b1e3de0),var(--d6) center/cover fixed #0b1e3d;color:#fff}
+body.d6 #svb{background:#0b1e3d;color:#fff}
 body.d6 #svb .sx>.pill,body.d6 #svb .sx>h2:not(.sec):not(.tr-part){display:none}
 body.d6 #svb .sx :not(img,button,.sb>a,.d6h,.tr-stack span){color:#fff!important;background-color:transparent!important}
 body.d6 #svb .sx .d6h{background:linear-gradient(90deg,#0b1e3df2,#0b1e3d8c),var(--d6) center/cover;border-radius:18px;padding:clamp(24px,5vw,64px);margin:0 0 40px}
@@ -770,3 +770,4 @@ body.d6 #svb .sx .sf details[open] summary{color:#ffb27d!important}
 .wamenu{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px);z-index:56;display:flex;flex-direction:column;gap:12px}
 .wamenu[hidden]{display:none}.wamenu a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px #0000004d}
 .wamenu svg{width:26px;height:26px;margin:0}.wamenu .wm-em{background:#10294d}.wamenu .wm-wa{background:#25d366}.wamenu .wm-tel{background:#1d72d8}
+body.d6 #svb .d6h{position:static!important}
