@@ -6,16 +6,26 @@ q('#hire').insertAdjacentHTML('afterend','<section id="join"><div class="jn"><di
 ALL.push('#join');PG.home.splice(PG.home.indexOf('#hire')+1,0,'#join');
 /* Careers page: group each heading into a panel */
 const c=q('#careers .xx');if(c){c.querySelector('.xj')?.remove();c.classList.add('cr')}
-/* Reviews slider */
+/* Reviews: endless loop that always moves forward */
 const t=q('#reviews .xr');t.tabIndex=0;t.setAttribute('aria-label','Client reviews');
-t.insertAdjacentHTML('afterend','<div class="sn"><button type="button" aria-label="Previous review">‹</button><div class="sd"></div><button type="button" aria-label="Next review">›</button></div>');
+const O=[...t.children],N=O.length;
+O.forEach((f,i)=>{f.style.setProperty('--tag',['#2d6a5c','#a8740f','#1d6a74','#b8461c','#1f5673'][i%5]);f.style.setProperty('--tilt',(i%2?1.2:-1.2)+'deg')});
+const copy=f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');return c};
+t.prepend(...O.map(copy));t.append(...O.map(copy));
+t.insertAdjacentHTML('afterend','<div class="sn"><button type="button" aria-label="Previous review">‹</button><div class="sd">'+O.map((_,i)=>`<button type="button" aria-label="Review ${i+1}"></button>`).join('')+'</div><button type="button" aria-label="Next review">›</button></div>');
 const n=t.nextSibling,[pv,d,nx]=n.children,F=[...t.children];
-const step=()=>F[1].offsetLeft-F[0].offsetLeft,cur=()=>Math.round(t.scrollLeft/(step()||1)),max=()=>Math.round((t.scrollWidth-t.clientWidth)/(step()||1));
-const go=i=>{const m=max();t.scrollTo({left:(i>m?0:i<0?m:i)*step(),behavior:'smooth'})};
-const dots=()=>{if(!t.clientWidth)return;const m=max();if(d.children.length!=m+1)d.innerHTML=Array.from({length:m+1},(_,i)=>`<button type="button" aria-label="Slide ${i+1}"></button>`).join('');[...d.children].forEach((b,i)=>b.classList.toggle('on',i==cur()))};
-pv.onclick=()=>go(cur()-1);nx.onclick=()=>go(cur()+1);d.onclick=e=>{const i=[...d.children].indexOf(e.target);if(i>=0)go(i)};
-t.onscroll=dots;new ResizeObserver(dots).observe(t);
-const box=q('#reviews');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!box.matches(':hover,:focus-within')&&t.clientWidth)go(cur()+1)},6000);
+n.insertAdjacentHTML('afterend','<div class="cli"><h3>Our clients</h3><ul><li><a href="https://yuvantaraventure.com/" target="_blank" rel="noopener">Yuvantara Venture</a></li><li>Patel Group</li><li>Armaan Singh Sandhu</li><li>Axtreon Automation</li></ul></div>');
+const step=()=>F[1].offsetLeft-F[0].offsetLeft,pos=()=>Math.round(t.scrollLeft/(step()||1));
+/* jump between identical copies so the row never reaches an end */
+const wrap=()=>{if(!t.clientWidth)return;const p=pos();if(p>=2*N)t.scrollLeft-=N*step();else if(p<N)t.scrollLeft+=N*step()};
+const go=k=>{wrap();t.scrollTo({left:(pos()+k)*step(),behavior:'smooth'})};
+const dots=()=>[...d.children].forEach((b,i)=>b.classList.toggle('on',i==pos()%N));
+pv.onclick=()=>go(-1);nx.onclick=()=>go(1);
+d.onclick=e=>{const i=[...d.children].indexOf(e.target);if(i>=0)go((i-pos()%N+N)%N)};
+let idle;t.addEventListener('scroll',()=>{dots();clearTimeout(idle);idle=setTimeout(wrap,160)},{passive:true});
+let at=0;t.addEventListener('scroll',()=>{if(t.clientWidth)at=pos()%N},{passive:true});
+new ResizeObserver(()=>{if(!t.clientWidth)return;t.scrollLeft=(N+at)*step();dots()}).observe(t);
+const box=q('#reviews');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!box.matches(':hover')&&!box.querySelector(':focus-visible')&&t.clientWidth)go(1)},4000);
 route()})();
 /* Home keeps only "Our approach"; the full story lives at About > Our company */
 (()=>{const a=document.getElementById('a2'),c=a.cloneNode(true);c.removeAttribute('id');
@@ -33,10 +43,3 @@ const ad=document.querySelector('.xad');ad.innerHTML=ad.innerHTML.replace(/^(.*?
 const h=[...document.querySelectorAll('.gf h5')].find(e=>e.textContent=='We serve').parentNode;
 h.insertAdjacentHTML('beforeend','<a href="#about">China</a><a href="#about">Thailand</a>');
 h.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();location.hash='about';setTimeout(()=>document.getElementById('global').scrollIntoView(),60)})})();
-
-/* Reviews: highlight the centre card */
-(()=>{const t=document.querySelector('#reviews .xr');if(!t)return;const F=[...t.children];
-const mark=()=>{const mid=t.getBoundingClientRect().left+t.clientWidth/2,gap=f=>{const r=f.getBoundingClientRect();return Math.abs(r.left+r.width/2-mid)};
- if(!t.clientWidth)return;const on=F.reduce((a,b)=>gap(b)<gap(a)?b:a);F.forEach(f=>f.classList.toggle('on',f===on))};
-let started=false;t.addEventListener('scroll',mark,{passive:true});
-new ResizeObserver(()=>{if(!t.clientWidth)return;if(!started){started=true;t.scrollLeft=0}mark()}).observe(t)})();
