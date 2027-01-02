@@ -156,8 +156,8 @@ html .row5 b{color:hsla(215,30%,93%,1)}
 html .row5 span{color:hsla(215,30%,76%,1)}
 html .a2 blockquote{color:hsla(215,30%,93%,1)}
 html .a3 .panel > div + div{border-top:1px solid hsla(217,30%,24%,0.15)}
-html #why,html #process{background:hsla(218,42%,9%,1)}
-html #process{background:hsla(218,42%,14%,1)}
+html #why,html :is(#process,#process2){background:hsla(218,42%,9%,1)}
+html :is(#process,#process2){background:hsla(218,42%,14%,1)}
 html .gx .eb{background:hsla(218,42%,11%,1)}
 html .gx h2{color:hsla(215,30%,93%,1)}
 html .gx .gs{color:hsla(215,30%,76%,1)}
@@ -169,19 +169,19 @@ html .gb a i{background:hsla(218,42%,9%,1)}
 html .pf .st{background:hsla(218,42%,9%,1);border:1px solid hsla(217,30%,24%,1)}
 html .pf h3{color:hsla(215,30%,93%,1)}
 html .pf p{color:hsla(215,30%,76%,1)}
-html #process.pp{background:linear-gradient(hsla(218,42%,9%,1) 0%, hsla(218,42%,11%,1) 40%, hsla(218,42%,11%,1) 100%)}
-html #process .pt h2{color:hsla(215,30%,93%,1)}
-html #process .pt p{color:hsla(215,30%,93%,1)}
-html #process .pc{border:1px solid hsla(217,30%,24%,1);background:linear-gradient(135deg, hsla(218,42%,14%,1) 0%, hsla(218,42%,11%,1) 42%, hsla(218,42%,14%,1) 100%);color:hsla(215,30%,93%,1)}
-html #process .pc h3{color:hsla(215,30%,93%,1)}
-html #process .pc p{color:hsla(215,30%,76%,1)}
-html #process .bd{background:hsla(218,42%,14%,1)}
-html #process .pr{color:hsla(215,30%,93%,1)}
-html #process .tt{background:hsla(218,42%,14%,1)}
-html #process .tt b{color:hsla(215,30%,93%,1)}
-html #process .tt::after{background:hsla(218,42%,14%,1)}
-html #process .lr > div{color:hsla(215,30%,93%,1)}
-html #process .lr .tr{background:hsla(218,42%,14%,1)}
+html :is(#process,#process2).pp{background:linear-gradient(hsla(218,42%,9%,1) 0%, hsla(218,42%,11%,1) 40%, hsla(218,42%,11%,1) 100%)}
+html :is(#process,#process2) .pt h2{color:hsla(215,30%,93%,1)}
+html :is(#process,#process2) .pt p{color:hsla(215,30%,93%,1)}
+html :is(#process,#process2) .pc{border:1px solid hsla(217,30%,24%,1);background:linear-gradient(135deg, hsla(218,42%,14%,1) 0%, hsla(218,42%,11%,1) 42%, hsla(218,42%,14%,1) 100%);color:hsla(215,30%,93%,1)}
+html :is(#process,#process2) .pc h3{color:hsla(215,30%,93%,1)}
+html :is(#process,#process2) .pc p{color:hsla(215,30%,76%,1)}
+html :is(#process,#process2) .bd{background:hsla(218,42%,14%,1)}
+html :is(#process,#process2) .pr{color:hsla(215,30%,93%,1)}
+html :is(#process,#process2) .tt{background:hsla(218,42%,14%,1)}
+html :is(#process,#process2) .tt b{color:hsla(215,30%,93%,1)}
+html :is(#process,#process2) .tt::after{background:hsla(218,42%,14%,1)}
+html :is(#process,#process2) .lr > div{color:hsla(215,30%,93%,1)}
+html :is(#process,#process2) .lr .tr{background:hsla(218,42%,14%,1)}
 html #why.wy{background:hsla(218,42%,11%,1)}
 html #why .yp{color:hsla(215,30%,76%,1)}
 html #why h2{color:hsla(215,30%,93%,1)}
