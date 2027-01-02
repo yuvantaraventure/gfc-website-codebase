@@ -7,3 +7,24 @@ const h=x.querySelector('header.d6h');if(h){const w=document.createElement('div'
 const e=x.querySelector(':scope>div.sb');e?e.insertAdjacentHTML('beforebegin',c.extra):x.insertAdjacentHTML('beforeend',c.extra);
 };
 new MutationObserver(draw).observe(document.documentElement,{childList:true,subtree:true});addEventListener('hashchange',()=>setTimeout(draw,80));})();
+/* Full-width banner, no path section on these pages, new expert panel */
+(()=>{const css=(e,s)=>e&&s.split(';').forEach(r=>{const i=r.indexOf(':');if(i>0)e.style.setProperty(r.slice(0,i),r.slice(i+1),'important')});
+const run=()=>{const on=/^#service-(0|3|4|11)$/.test(location.hash),p=document.getElementById('process2');
+if(p){const v=on?'none':'';if(p.style.display!==v)css(p,'display:none'),on||p.style.removeProperty('display')}
+const x=on&&document.querySelector('#svb .sx');if(!x||x.dataset.full||!x.dataset.sx)return;x.dataset.full=1;
+const pad='max(18px,calc((100vw - 1180px)/2))';
+css(document.documentElement,'overflow-x:clip');
+css(x,`width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);padding:0 ${pad} 48px;border-radius:0`);
+const h=x.querySelector('header.d6h');css(h,`width:100vw;max-width:none;margin:0 0 32px calc(50% - 50vw);border-radius:0;padding:56px ${pad};min-height:calc(100vh - 90px)`);
+for(const e of [document.getElementById('sv'),document.getElementById('svb')])css(e,'padding-top:0;margin-top:0;padding-left:0;padding-right:0;max-width:none;width:100%');
+const c=x.querySelector(':scope>div.sb');if(!c)return;
+css(c,`background:#f26a1d;border-radius:24px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px 48px;align-items:center;text-align:left`);
+css(c,"opacity:1;visibility:visible;transform:none;animation:none");c.querySelectorAll("*").forEach(e=>css(e,"opacity:1;visibility:visible;transform:none;animation:none"));
+const t=c.querySelector('h3'),d=c.querySelector(':scope>p'),b=c.querySelector(':scope>a');
+const left=document.createElement('div');left.append(...[t,d,b].filter(Boolean));const info=document.createElement('div');info.append(...[...c.children].filter(e=>e.textContent.trim()));c.append(left,info);
+css(t,"font:clamp(28px,3.4vw,46px)/1.12 'Archivo Black',sans-serif;color:#10223d;text-align:left;margin:0 0 18px");
+css(d,'color:#10223d;font-size:19px;text-align:left;margin:0 0 28px');
+css(b,'display:inline-block;background:#10223d;color:#fff;padding:18px 40px;border-radius:8px;font-weight:700;font-size:19px');
+css(info,'background:#fff;border-radius:16px;padding:28px;display:block;text-align:left;box-shadow:12px 12px 0 #10223d');
+info&&info.querySelectorAll('*').forEach(e=>css(e,'color:#10223d;text-align:left'))};
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});addEventListener('hashchange',()=>setTimeout(run,150));run();})();
