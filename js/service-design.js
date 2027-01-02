@@ -5,7 +5,5 @@ const draw=()=>{const m=location.hash.match(/^#service-(\d+)$/),c=m&&P[m[1]],x=d
 for(const k of ['a','d','t','bg','fg'])x.style.setProperty('--'+k,c[k]);
 const h=x.querySelector('header.d6h');if(h){const w=document.createElement('div');w.append(...h.childNodes);const t=w.querySelector('h2');if(t)t.textContent=c.head;h.append(w);h.insertAdjacentHTML('beforeend','<div class="sx-art">'+c.art+'</div>')}
 const e=x.querySelector(':scope>div.sb');e?e.insertAdjacentHTML('beforebegin',c.extra):x.insertAdjacentHTML('beforeend',c.extra);
-const nav=document.createElement('div');nav.className='sx-nav';
-x.querySelectorAll('h2.tr-part,section.tr-b,.sx-x h2').forEach(s=>{const t=(s.matches('h2')?s:s.querySelector('h2,h3'))?.textContent.trim();if(!t)return;const b=document.createElement('button');b.textContent=t;b.onclick=()=>s.scrollIntoView({behavior:'smooth'});nav.append(b)});
-h?h.after(nav):x.prepend(nav)};
+};
 new MutationObserver(draw).observe(document.documentElement,{childList:true,subtree:true});addEventListener('hashchange',()=>setTimeout(draw,80));})();

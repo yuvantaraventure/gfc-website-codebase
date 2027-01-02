@@ -9,7 +9,7 @@ ${box(4,106,724,'#bc4a1f','#862e10','CPA OUTSOURCING','Bookkeeping, payroll, rep
 ${box(3,39,962,'#1f5270','#123a51','TAXATION','GST, income tax, MCA and NGO compliance','TAX U 000004 7',0,0)}</svg>`;
 const S='html body #top#top#top';
 document.head.insertAdjacentHTML('beforeend',`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;600&family=Anonymous+Pro&display=swap"><style>
-${S}{display:block!important;position:relative;padding:0!important;min-height:0!important;height:auto!important;background:linear-gradient(#c9dae2,#ece4d6)!important}
+${S}{position:relative;flex-direction:column!important;padding:0!important;min-height:0!important;height:auto!important;background:linear-gradient(#c9dae2,#ece4d6)!important}
 ${S}::before,${S}::after{display:none!important}
 ${S} .gh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:end;max-width:1500px;margin:0 auto;padding:0 4vw}
 ${S} .gh-t{align-self:center;padding:48px 0;text-align:left}
