@@ -39,4 +39,4 @@ h.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();location.has
 const mark=()=>{const mid=t.getBoundingClientRect().left+t.clientWidth/2,gap=f=>{const r=f.getBoundingClientRect();return Math.abs(r.left+r.width/2-mid)};
  if(!t.clientWidth)return;const on=F.reduce((a,b)=>gap(b)<gap(a)?b:a);F.forEach(f=>f.classList.toggle('on',f===on))};
 let started=false;t.addEventListener('scroll',mark,{passive:true});
-new ResizeObserver(()=>{if(!t.clientWidth)return;if(!started&&F[1]){started=true;t.scrollLeft=F[1].offsetLeft-F[0].offsetLeft}mark()}).observe(t)})();
+new ResizeObserver(()=>{if(!t.clientWidth)return;if(!started){started=true;t.scrollLeft=0}mark()}).observe(t)})();

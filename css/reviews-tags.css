@@ -1,0 +1,25 @@
+/* Client reviews: cargo tags sliding along one rail */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Crimson+Text&family=Inter:wght@400;700&display=swap");
+html body #reviews{background:linear-gradient(#cfe0e6,#f1ead9);padding:40px 0 24px}
+html body #reviews .xt{font:400 clamp(32px,4vw,52px)/1.15 'Archivo Black',sans-serif;color:#10263f;text-align:left;margin:0 0 28px}
+html body #reviews .xr{gap:32px;align-items:stretch;padding:0 0 22px;background:linear-gradient(#e2a52a 0 8px,#2a2f36 8px 13px,transparent 13px) top/100% 13px no-repeat}
+html body #reviews .xr figure{position:relative;flex:0 0 calc((100% - 64px)/3);display:flex;flex-direction:column;gap:0;margin:0;padding:58px 8px 0;background:none;border:0;border-radius:0;box-shadow:none}
+/* string */
+html body #reviews .xr figure::before{content:"";position:absolute;top:11px;left:50%;width:40px;height:62px;margin-left:-20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='62'%3E%3Cpath d='M16 0C4 14 16 38 19 62M24 0C36 14 24 38 21 62' fill='none' stroke='%238a6a43' stroke-width='3'/%3E%3C/svg%3E") no-repeat}
+/* eyelet */
+html body #reviews .xr figure::after{content:"";position:absolute;top:70px;left:50%;width:22px;height:22px;margin-left:-20px;border:9px solid #d9c297;border-radius:50%;background:#dfe9ea}
+html body #reviews .xr figcaption{padding:52px 0 0;background:#fbf6e7;clip-path:polygon(44px 0,calc(100% - 44px) 0,100% 46px,100% 100%,0 100%,0 46px)}
+html body #reviews .xr figcaption b{display:block;padding:16px 26px;background:var(--tag,#2d6a5c);font:400 21px/1.25 Anton,Impact,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#fff}
+html body #reviews .xr blockquote{flex:1 0 auto;margin:0;padding:22px 26px;background:#fbf6e7;font:400 17px/1.6 'Crimson Text',Georgia,serif;color:#28364a}
+html body #reviews .xr cite{display:block;padding:0 26px 24px;background:#fbf6e7;border:0;font:400 14px/1.5 Inter,Arial,sans-serif;color:#10263f}
+html body #reviews .xr cite b{display:block;border-top:2px dashed #b9a87a;padding-top:14px}
+html body #reviews .xr figure:nth-child(2){--tag:#a8740f}
+html body #reviews .xr figure:nth-child(3){--tag:#1d6a74}
+html body #reviews .xr figure:nth-child(4){--tag:#b8461c}
+html body #reviews .xr figure:nth-child(5){--tag:#1f5673}
+@media(max-width:960px){html body #reviews .xr figure{flex-basis:calc((100% - 32px)/2)}}
+@media(max-width:640px){html body #reviews .xr{gap:16px}html body #reviews .xr figure{flex-basis:88%}}
+@media screen and (prefers-color-scheme:dark){html body #reviews{background:#111b2e}html body #reviews .xt{color:#eef2f8}}
+html body #reviews .xt{text-transform:none}
+html body #reviews .xr figure{transform-origin:50% 11px;transform:rotate(-1.2deg)}
+html body #reviews .xr figure:nth-child(even){transform:rotate(1.2deg)}
