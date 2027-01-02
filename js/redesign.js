@@ -14,7 +14,6 @@ const copy=f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');re
 t.prepend(...O.map(copy));t.append(...O.map(copy));
 t.insertAdjacentHTML('afterend','<div class="sn"><button type="button" aria-label="Previous review">‹</button><div class="sd">'+O.map((_,i)=>`<button type="button" aria-label="Review ${i+1}"></button>`).join('')+'</div><button type="button" aria-label="Next review">›</button></div>');
 const n=t.nextSibling,[pv,d,nx]=n.children,F=[...t.children];
-n.insertAdjacentHTML('afterend','<div class="cli"><h3>Our clients</h3><ul><li><a href="https://yuvantaraventure.com/" target="_blank" rel="noopener">Yuvantara Venture</a></li><li>Patel Group</li><li>Armaan Singh Sandhu</li><li>Axtreon Automation</li></ul></div>');
 const step=()=>F[1].offsetLeft-F[0].offsetLeft,pos=()=>Math.round(t.scrollLeft/(step()||1));
 /* jump between identical copies so the row never reaches an end */
 const wrap=()=>{if(!t.clientWidth)return;const p=pos();if(p>=2*N)t.scrollLeft-=N*step();else if(p<N)t.scrollLeft+=N*step()};
